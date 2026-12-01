@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="title desc">
+  <title id="title">Símbolo GHdeveloper</title>
+  <desc id="desc">Símbolo geométrico verde e claro que sugere conexão e desenvolvimento digital.</desc>
+  <path d="M57 27c-4.3-7.8-12.7-12.5-22-12.5-15.5 0-26.2 12.4-26.2 29.3S19.7 73 35.2 73c14.8 0 23.5-9.6 23.5-23.8v-3.4H38.8" fill="none" stroke="#23cf91" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M61 29v39M81 29v39M61 48.5h20" fill="none" stroke="#eef8f3" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="61" cy="48.5" r="4.5" fill="#23cf91"/>
+</svg>

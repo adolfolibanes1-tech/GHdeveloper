@@ -1,7 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="title desc">
-  <title id="title">Símbolo GHdeveloper</title>
-  <desc id="desc">Símbolo geométrico verde e claro que sugere conexão e desenvolvimento digital.</desc>
-  <path d="M57 27c-4.3-7.8-12.7-12.5-22-12.5-15.5 0-26.2 12.4-26.2 29.3S19.7 73 35.2 73c14.8 0 23.5-9.6 23.5-23.8v-3.4H38.8" fill="none" stroke="#23cf91" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M61 29v39M81 29v39M61 48.5h20" fill="none" stroke="#eef8f3" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="61" cy="48.5" r="4.5" fill="#23cf91"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 150" role="img" aria-labelledby="title desc">
+<title id="title">Símbolo GHdeveloper</title>
+<desc id="desc">Monograma geométrico GH em teal e cobre, com trilhas de circuito.</desc>
+<path d="M108 39H78L58 51V99L78 111H112V77H88V94H79V58H101V67H118V51Z" transform="translate(6 6)" fill="#14232E"/>
+<path d="M116 51H133V67H148V51H166V111H148V88H133V111H116Z" transform="translate(6 6)" fill="#E6B18A"/>
+<path d="M108 39H78L58 51V99L78 111H112V77H88V94H79V58H101V67H118V51Z" fill="#284653"/>
+<path d="M116 51H133V67H148V51H166V111H148V88H133V111H116Z" fill="#C47745"/>
+<path d="M126 49L151 30H169M137 57L163 39H184" fill="none" stroke="#C47745" stroke-width="6" stroke-linecap="square"/>
+<circle cx="190" cy="30" r="7" fill="#C47745"/><circle cx="205" cy="39" r="7" fill="#C47745"/>
+<path d="M59 98L39 111H20" fill="none" stroke="#284653" stroke-width="6" stroke-linecap="square"/>
+<circle cx="15" cy="111" r="7" fill="#284653"/>
 </svg>

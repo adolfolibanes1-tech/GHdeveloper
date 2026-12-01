@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GHdeveloper | Portfólio de serviços e valores</title>
+<style>
+:root{--ink:#13252b;--muted:#5b6d72;--green:#177a5b;--mint:#e9f5ef;--blue:#dceef2;--line:#d8e2e4;--paper:#fff;--dark:#102b2a}
+*{box-sizing:border-box}
+body{margin:0;background:#eef3f2;color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.48}
+.sheet{max-width:980px;margin:28px auto;background:var(--paper);box-shadow:0 10px 35px #15322a18}
+.hero{padding:54px 58px 42px;background:linear-gradient(125deg,#102b2a,#145846);color:#fff}
+.brand{display:flex;align-items:center;gap:11px;font-size:18px;letter-spacing:.3px;text-transform:none;font-weight:700;color:#e9f5ef}.brand img{width:44px;height:44px;display:block}
+h1{font-size:40px;line-height:1.05;margin:20px 0 14px;max-width:690px}
+.hero p{font-size:17px;max-width:700px;color:#e0efea;margin:0}
+.hero .badge{display:inline-block;margin-top:24px;padding:8px 13px;border:1px solid #7fc5a6;border-radius:18px;font-size:12px;color:#c9f1dc}
+main{padding:36px 58px 48px}
+.intro{display:grid;grid-template-columns:1.35fr .65fr;gap:18px;margin:0 0 30px}
+.callout{padding:17px 20px;border-left:4px solid var(--green);background:var(--mint);border-radius:0 10px 10px 0}
+.callout p{margin:0;color:#26433b}
+.note{padding:16px 18px;background:#f4f7f8;border-radius:10px;color:var(--muted);font-size:13px}
+h2{font-size:22px;margin:34px 0 13px;color:#102b2a}
+h3{font-size:15px;margin:0 0 8px}
+.section-sub{color:var(--muted);font-size:13px;margin:-4px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.card{border:1px solid var(--line);border-radius:12px;padding:17px 18px;break-inside:avoid}
+.card .tag{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:var(--green);font-weight:700}
+.card h3{margin:6px 0}
+.card p{font-size:13px;color:#53656a;margin:6px 0 11px}
+.price{font-size:24px;font-weight:700;color:var(--green);white-space:nowrap}
+.price small{font-size:12px;color:var(--muted);font-weight:400}
+ul{padding-left:18px;margin:9px 0 0;font-size:12px;color:#405257}
+li{margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:13px 0 12px}
+th{background:var(--dark);color:#fff;text-align:left;font-size:12px;padding:11px 12px}
+td{border:1px solid var(--line);padding:11px 12px;vertical-align:top}
+tr:nth-child(even) td{background:#f6f9f8}
+td.money{font-weight:700;color:var(--green);white-space:nowrap}
+.bundles{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:13px}
+.bundle{border:1px solid #bed9ce;border-radius:12px;padding:16px;background:#f7fbf9;break-inside:avoid}
+.bundle h3{color:#155d46}
+.bundle .price{font-size:22px;margin:8px 0}
+.bundle p{font-size:12px;color:#53656a;margin:6px 0}
+.pill{display:inline-block;font-size:10px;color:#155d46;background:#e2f3ea;padding:4px 8px;border-radius:12px}
+.terms{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.term{padding:13px 15px;border:1px solid var(--line);border-radius:10px;font-size:12px;color:#4e6065}
+.term b{color:#193932}
+.footer{background:#f2f6f5;padding:24px 58px;font-size:11px;color:#5a6d70;display:flex;justify-content:space-between;gap:20px}
+.footer strong{color:#143d32}
+@media(max-width:700px){.sheet{margin:0}.hero,main{padding:30px 22px}.footer{padding:20px 22px}.intro,.grid,.bundles,.terms{grid-template-columns:1fr}h1{font-size:33px}.price{font-size:21px}}
+@media print{
+ @page{size:A4;margin:12mm}
+ body{background:#fff;font-size:10pt}
+ .sheet{max-width:none;margin:0;box-shadow:none}
+ .hero{padding:28px 34px 24px;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ main{padding:22px 34px 28px}
+ .footer{padding:18px 34px;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ h1{font-size:30px}
+ h2{font-size:17px;margin-top:23px}
+ .card,.bundle,.term{padding:12px}
+ .card p,ul,.section-sub{font-size:10px}
+ th{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ tr:nth-child(even) td,.callout,.note,.bundle{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+<header class="hero">
+<div class="brand"><img src="assets/ghdeveloper-mark.svg" alt="">GHdeveloper</div>
+<h1>Serviços digitais para atrair e atender clientes</h1>
+<p>Landing pages, campanhas, automações e chatbots em soluções dimensionadas para a rotina e o objetivo de cada negócio.</p>
+<div class="badge">Portfólio comercial • valores-base sujeitos à proposta vigente</div>
+</header>
+<main>
+<div class="intro">
+<div class="callout"><p><b>Como contratar:</b> escolha o serviço ou combine etapas. O projeto começa com um diagnóstico breve para confirmar objetivo, ferramentas disponíveis e escopo.</p></div>
+<div class="note"><b>Valores transparentes.</b><br>Implantação e mensalidade aparecem separadas. Cada preço é uma referência para o escopo descrito.</div>
+</div>
+
+<h2>Landing pages</h2>
+<p class="section-sub">Página responsiva para apresentar uma oferta e transformar visitas em contatos ou pedidos.</p>
+<div class="grid">
+<article class="card"><div class="tag">Projeto avulso</div><h3>Landing essencial</h3><p>Uma página, layout adaptado, botão de WhatsApp ou formulário e publicação. O cliente fornece textos, marca e imagens.</p><div class="price">R$ 1.247 <small>pagamento único</small></div></article>
+<article class="card"><div class="tag">Projeto avulso</div><h3>Landing de captação</h3><p>Estrutura de conversão, formulário, integração simples com planilha ou e-mail e configuração básica de medição.</p><div class="price">R$ 2.347 <small>pagamento único</small></div></article>
+<article class="card"><div class="tag">Projeto avulso</div><h3>Landing com integrações</h3><p>Uma página com integração a CRM, agenda ou ferramenta de e-mail, além de eventos básicos de conversão.</p><div class="price">R$ 3.947 <small>a partir de</small></div></article>
+<article class="card"><div class="tag">Opcional recorrente</div><h3>Suporte e pequenas atualizações</h3><p>Verificação técnica e até uma hora mensal de alterações simples. Hospedagem e domínio são cobrados pelo fornecedor.</p><div class="price">R$ 187 <small>/mês</small></div></article>
+</div>
+
+<h2>Tráfego pago</h2>
+<p class="section-sub">Gestão de campanhas. O cliente mantém a conta de anúncios e paga a verba diretamente à plataforma.</p>
+<table><thead><tr><th>Serviço</th><th>O que inclui</th><th>Valor GHdeveloper</th></tr></thead><tbody>
+<tr><td>Configuração inicial</td><td>Objetivo, estrutura da conta, campanha inicial e conferência dos destinos disponíveis.</td><td class="money">R$ 447<br>uma vez</td></tr>
+<tr><td>Gestão de uma plataforma</td><td>Meta Ads ou Google Ads, um objetivo principal, acompanhamento, otimizações e relatório mensal.</td><td class="money">R$ 847/mês</td></tr>
+<tr><td>Gestão em dois canais</td><td>Meta Ads e Google Ads, campanhas alinhadas, acompanhamento e relatório mensal.</td><td class="money">R$ 1.347/mês</td></tr>
+</tbody></table>
+<p class="section-sub">Produção contínua de vídeos, fotos, peças de design, redação extensa e verba de anúncios não estão incluídas.</p>
+
+<h2>Automações</h2>
+<p class="section-sub">Fluxos que conectam ferramentas e reduzem tarefas repetitivas. Custos de software, servidor e APIs são pagos à parte.</p>
+<div class="grid">
+<article class="card"><div class="tag">Implantação + opção de suporte</div><h3>Automação simples</h3><p>Formulário para planilha ou CRM, aviso por e-mail/WhatsApp e um fluxo principal.</p><div class="price">R$ 947 <small>implantação</small></div><ul><li>Suporte opcional: R$ 197/mês</li><li>Uma integração principal</li></ul></article>
+<article class="card"><div class="tag">Implantação + opção de suporte</div><h3>Automação de atendimento</h3><p>Captação, registro do contato, mensagem de confirmação e encaminhamento para a equipe.</p><div class="price">R$ 1.947 <small>implantação</small></div><ul><li>Suporte opcional: R$ 347/mês</li><li>Até três etapas conectadas</li></ul></article>
+<article class="card"><div class="tag">Sob diagnóstico</div><h3>Integração com CRM ou agenda</h3><p>Fluxo com mais regras, integrações ou acompanhamento de oportunidades.</p><div class="price">R$ 3.947 <small>a partir de</small></div><ul><li>Suporte opcional: R$ 547/mês</li><li>Escopo e ferramentas definidos antes da proposta</li></ul></article>
+<article class="card"><div class="tag">Manutenção</div><h3>O que cobre a mensalidade</h3><p>Monitoramento do fluxo contratado, correção de falhas relacionadas à implantação e pequenas alterações previstas no plano.</p><div class="price">Escopo definido <small>por plano</small></div></article>
+</div>
+
+<h2>Chatbots e chatbox</h2>
+<p class="section-sub">Atendimento automatizado no site ou WhatsApp, com encaminhamento para uma pessoa quando necessário.</p>
+<table><thead><tr><th>Opção</th><th>Escopo-base</th><th>Implantação</th><th>Acompanhamento</th></tr></thead><tbody>
+<tr><td>Chatbox no site</td><td>Botão de conversa, respostas frequentes e coleta de contato.</td><td class="money">R$ 1.147</td><td class="money">R$ 197/mês</td></tr>
+<tr><td>Bot para WhatsApp</td><td>Menu ou perguntas de qualificação, informações básicas e transferência para atendimento humano.</td><td class="money">R$ 1.947</td><td class="money">R$ 347/mês</td></tr>
+<tr><td>Chatbot com IA</td><td>Base de conhecimento inicial, respostas assistidas, regras de encaminhamento e testes com o cliente.</td><td class="money">R$ 3.947</td><td class="money">R$ 597/mês</td></tr>
+<tr><td>Integração avançada</td><td>CRM, agenda, pagamentos ou sistemas próprios; exige análise técnica antes de fechar.</td><td class="money">Sob proposta</td><td class="money">Sob proposta</td></tr>
+</tbody></table>
+
+<h2>Pacotes combinados</h2>
+<p class="section-sub">Para quem quer começar com uma etapa de atração e outra de atendimento já conectadas. Os pacotes têm condição própria em relação aos serviços avulsos.</p>
+<div class="bundles">
+<article class="bundle"><span class="pill">Presença e captação</span><h3>Começo Digital</h3><p>Landing essencial + configuração inicial de anúncios.</p><div class="price">R$ 1.597 <small>implantação</small></div><p>Gestão de anúncios: <b>R$ 847/mês</b></p></article>
+<article class="bundle"><span class="pill">Contato organizado</span><h3>Leads Organizados</h3><p>Landing de captação + automação simples para registrar e avisar a equipe.</p><div class="price">R$ 3.147 <small>implantação</small></div><p>Suporte da automação: <b>R$ 197/mês</b></p></article>
+<article class="bundle"><span class="pill">Atração e atendimento</span><h3>Captação Completa</h3><p>Landing essencial + configuração de anúncios + bot para WhatsApp.</p><div class="price">R$ 3.447 <small>implantação</small></div><p>Gestão e suporte: <b>R$ 1.147/mês</b></p></article>
+</div>
+
+<h2>Condições comerciais</h2>
+<div class="terms">
+<div class="term"><b>Custos de terceiros:</b> verba de mídia, domínio, hospedagem, planos de CRM/chatbot, API oficial do WhatsApp, mensagens, servidor e uso de IA são pagos pelo cliente aos fornecedores.</div>
+<div class="term"><b>Conteúdo e materiais:</b> textos, fotos, vídeos, identidade visual e aprovações devem ser fornecidos pelo cliente, salvo item adicional contratado.</div>
+<div class="term"><b>Escopo e prazo:</b> os preços cobrem apenas o que está descrito. Recursos extras, novas páginas, integrações e alterações fora do combinado recebem orçamento complementar.</div>
+<div class="term"><b>Resultados:</b> campanhas e automações serão acompanhadas e ajustadas, mas não há garantia de número específico de contatos, vendas ou faturamento.</div>
+</div>
+</main>
+<footer class="footer"><span><strong>GHdeveloper</strong> • Soluções digitais e captação de clientes</span><span>Valores-base sujeitos a diagnóstico e proposta formal.</span></footer>
+</div>
+</body>
+</html>

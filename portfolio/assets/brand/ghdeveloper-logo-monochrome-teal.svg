@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 220" role="img" aria-labelledby="title desc">
+<title id="title">Logotipo GHdeveloper monocromático teal</title>
+<desc id="desc">Monograma geométrico GH com trilhas de circuito, acompanhado do nome GHdeveloper e do slogan Soluções Digitais Personalizadas.</desc>
+<g transform="translate(16 22)">
+  <path d="M108 39H78L58 51V99L78 111H112V77H88V94H79V58H101V67H118V51Z" transform="translate(6 6)" fill="#284653"/>
+  <path d="M116 51H133V67H148V51H166V111H148V88H133V111H116Z" transform="translate(6 6)" fill="#284653"/>
+  <path d="M108 39H78L58 51V99L78 111H112V77H88V94H79V58H101V67H118V51Z" fill="#284653"/>
+  <path d="M116 51H133V67H148V51H166V111H148V88H133V111H116Z" fill="#284653"/>
+  <path d="M126 49L151 30H169" fill="none" stroke="#284653" stroke-width="6" stroke-linecap="square"/>
+  <circle cx="174" cy="30" r="7" fill="#284653"/>
+  <path d="M137 57L163 39H184" fill="none" stroke="#284653" stroke-width="6" stroke-linecap="square"/>
+  <circle cx="189" cy="39" r="7" fill="#284653"/>
+  <path d="M59 98L39 111H20" fill="none" stroke="#284653" stroke-width="6" stroke-linecap="square"/>
+  <circle cx="15" cy="111" r="7" fill="#284653"/>
+</g>
+<text x="245" y="104" font-family="Arial, Helvetica, sans-serif" font-size="64" font-weight="800" letter-spacing="-2">
+<tspan fill="#284653">GH</tspan><tspan fill="#284653">developer</tspan></text>
+<path d="M248 126Q482 111 728 126" fill="none" stroke="#284653" stroke-width="4"/>
+<text x="252" y="164" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" letter-spacing="3.2" fill="#284653">SOLUÇÕES DIGITAIS PERSONALIZADAS</text>
+</svg>

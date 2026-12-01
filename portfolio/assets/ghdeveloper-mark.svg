@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 150" role="img" aria-labelledby="title desc">
+<title id="title">Símbolo GHdeveloper</title>
+<desc id="desc">Monograma geométrico GH em teal e cobre, com trilhas de circuito.</desc>
+<path d="M108 39H78L58 51V99L78 111H112V77H88V94H79V58H101V67H118V51Z" transform="translate(6 6)" fill="#14232E"/>
+<path d="M116 51H133V67H148V51H166V111H148V88H133V111H116Z" transform="translate(6 6)" fill="#E6B18A"/>
+<path d="M108 39H78L58 51V99L78 111H112V77H88V94H79V58H101V67H118V51Z" fill="#284653"/>
+<path d="M116 51H133V67H148V51H166V111H148V88H133V111H116Z" fill="#C47745"/>
+<path d="M126 49L151 30H169M137 57L163 39H184" fill="none" stroke="#C47745" stroke-width="6" stroke-linecap="square"/>
+<circle cx="190" cy="30" r="7" fill="#C47745"/><circle cx="205" cy="39" r="7" fill="#C47745"/>
+<path d="M59 98L39 111H20" fill="none" stroke="#284653" stroke-width="6" stroke-linecap="square"/>
+<circle cx="15" cy="111" r="7" fill="#284653"/>
+</svg>

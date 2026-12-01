@@ -14,10 +14,10 @@ jobs:
       - name: Iniciar laboratorio
         run: echo "Iniciando teste da GHdeveloper"
 
-      - name: Simular falha
+      - name: Validar correcao
         run: |
-          echo "Simulando uma falha intencional"
-          exit 1
+          echo "Falha experimental corrigido"
+          exit 0
 
       - name: Finalizar teste
         run: echo "Teste concluido com sucesso"

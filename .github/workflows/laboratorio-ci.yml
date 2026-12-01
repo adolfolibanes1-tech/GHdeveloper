@@ -1,0 +1,23 @@
+name: GHdeveloper - Laboratorio CI
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  teste-experimental:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Iniciar laboratorio
+        run: echo "Iniciando teste da GHdeveloper"
+
+      - name: Simular falha
+        run: |
+          echo "Simulando uma falha intencional"
+          exit 1
+
+      - name: Finalizar teste
+        run: echo "Teste concluido com sucesso"

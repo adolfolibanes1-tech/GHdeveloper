@@ -28,7 +28,33 @@ itens.splice(i,1);$('prazo').value='';$('contrato').textContent='';render();salv
 function ir(n){step=Math.max(0,Math.min(5,n));document.querySelectorAll('section').forEach((e,i)=>e.classList.toggle('active',i===step));[...$('nav').children].forEach((e,i)=>e.classList.toggle('active',i===step));render();window.scrollTo(0,0)}nomes.forEach((n,i)=>{let b=document.createElement('button');b.textContent=(i+1)+'. '+n;b.onclick=()=>ir(i);$('nav').append(b)});$('voltar').onclick=()=>ir(step-1);$('avancar').onclick=()=>ir(step+1);fields.forEach(e=>e.addEventListener('input',()=>{$('contrato').textContent='';render();salvar()}));$('add').onclick=()=>{if(!val('item')||val('preco')===''||num('preco')<=0||!Number.isInteger(num('qtd'))||num('qtd')<1)return aviso('Informe o serviço, um preço maior que zero e quantidade inteira.');itens.push({nome:val('item'),preco:num('preco'),qtd:num('qtd'),dias:Number(val('diasItem')),tipo:catalogo[Number(val('servicoTabela'))]?.[7]&&/\(mensal\)$/.test(val('item'))?'mensal':'unico',entregaveis:escopoCompleto()});$('item').value='';$('preco').value='';render();salvar();aviso('Serviço adicionado.')};
 
 function fotos(input,target){$(target).replaceChildren();for(const f of input.files){let p=document.createElement('p');p.textContent=f.name;$(target).append(p);if(f.type.startsWith('image/')){let img=document.createElement('img'),u=URL.createObjectURL(f);urls.push(u);img.src=u;img.className='photo';img.alt='Anexo selecionado';$(target).append(img)}}}$('fotos').onchange=()=>fotos($('fotos'),'preview');$('assinatura').onchange=()=>{assinada=$('assinatura').files.length>0;$('conferido').checked=false;fotos($('assinatura'),'assinaturas');render()};$('conferido').onchange=()=>{if(!assinada){$('conferido').checked=false;aviso('Anexe o documento antes de marcar a conferência.')}render();salvar()};
-$('gerar').onclick=()=>{if(!descontoValido())return aviso('Revise o desconto antes de gerar o contrato.');if(!val('modelo')){$('modelo').focus();return aviso('Insira a minuta em Modelo completo do contrato.');}if(!val('razao')||!val('documento')||!val('endereco')||!val('responsavel')||!itens.length||!val('prazo')||!val('condicoes'))return aviso('Complete os dados do contrato, serviços, prazo e condições.');let d={cliente:val('razao'),documento:val('documento'),endereco:val('endereco'),responsavel:val('responsavel'),servicos:itens.map(x=>x.nome+' ('+x.qtd+')').join('; ')+'\nIncluído: '+val('escopo'),prazo:val('prazo'),valor:fmt(conta().total),pagamento:val('pagamento'),condicoes:val('condicoes'),extras:val('extras'),numero};let t=preencherMinuta(val('modelo')).replace(/\{\{(\w+)\}\}/g,(m,k)=>d[k]??m);$('contrato').textContent='PRÉVIA PARA CONFERÊNCIA • '+numero+'\n\n'+t;aviso('Prévia gerada. Confira todos os campos. Alterações posteriores exigem gerar novamente. Esta prévia não é um contrato assinado.')};
+$('gerar').onclick=()=>{
+  const campos=[
+    [val('modelo'),4,'modelo','Insira o texto da minuta em Modelo completo do contrato.'],
+    [val('razao'),0,'razao','Informe a razão social ou o nome completo do contratante.'],
+    [val('documento'),0,'documento','Informe o CPF ou CNPJ do contratante.'],
+    [val('endereco'),0,'endereco','Informe o endereço completo do contratante.'],
+    [val('responsavel'),0,'responsavel','Informe o nome e a identificação de quem vai assinar.'],
+    [itens.length,3,'servicoTabela','Adicione pelo menos um serviço ao orçamento.'],
+    [val('prazo'),3,'prazo','Informe o prazo acordado ou clique em Usar estimativa no orçamento.'],
+    [val('condicoes'),3,'condicoes','Informe as condições de pagamento, como entrada, saldo e vencimentos.'],
+    [descontoValido(),3,'desconto','Revise o percentual e a confirmação do desconto no orçamento.']
+  ];
+  const pendencia=campos.find(([preenchido])=>!preenchido);
+  if(pendencia){
+    const [,etapa,id,mensagem]=pendencia;
+    if(step!==etapa)ir(etapa);
+    const campo=$(id);
+    const detalhes=campo.closest('details');
+    if(detalhes)detalhes.open=true;
+    campo.scrollIntoView({block:'center'});
+    campo.focus({preventScroll:true});
+    return aviso(mensagem);
+  }
+  let d={cliente:val('razao'),documento:val('documento'),endereco:val('endereco'),responsavel:val('responsavel'),servicos:itens.map(x=>x.nome+' ('+x.qtd+')').join('; ')+'\nIncluído: '+val('escopo'),prazo:val('prazo'),valor:fmt(conta().total),pagamento:val('pagamento'),condicoes:val('condicoes'),extras:val('extras'),numero};let t=preencherMinuta(val('modelo')).replace(/\{\{(\w+)\}\}/g,(m,k)=>d[k]??m);$('contrato').textContent='PRÉVIA PARA CONFERÊNCIA • '+numero+'\n\n'+t;
+  $('contrato').scrollIntoView({block:'start'});
+  aviso('Prévia gerada. Confira os dados e os campos pendentes antes de enviar.');
+};
 $('copiar').onclick=async()=>{try{await navigator.clipboard.writeText(resumo());aviso('Resumo copiado.')}catch{aviso('Não foi possível copiar automaticamente. Selecione o texto do resumo.')}};$('whats').onclick=()=>window.open('https://wa.me/5513991696678?text='+encodeURIComponent(resumo()),'_blank','noopener');function baixar(texto,nome){let u=URL.createObjectURL(new Blob([texto],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=nome;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}$('exportar').onclick=()=>baixar(JSON.stringify(pacote(),null,2),numero+'.json');$('imprimir').onclick=()=>{$('printArea').textContent=$('contrato').textContent||resumo();window.print()};$('importar').onchange=async()=>{try{restaurar(JSON.parse(await $('importar').files[0].text()));assinada=false;$('assinatura').value='';$('fotos').value='';$('assinaturas').replaceChildren();$('preview').replaceChildren();$('contrato').textContent='';render();salvar();aviso('Atendimento restaurado. Selecione os anexos novamente.')}catch{aviso('Arquivo de atendimento inválido.')}};$('novo').onclick=()=>{if(confirm('Iniciar outro atendimento? Salve o atual antes de continuar.')){fields.forEach(e=>{if(e.type==='checkbox')e.checked=false;else if(e.tagName==='SELECT')e.selectedIndex=0;else e.value=''});$('qtd').value='1';$('desconto').value='0';itens=[];numero='GH-'+crypto.randomUUID();assinada=false;['assinatura','fotos'].forEach(id=>$(id).value='');['preview','assinaturas','contrato'].forEach(id=>$(id).replaceChildren());salvar();ir(0)}};ir(0);
 </script>
 
@@ -212,8 +238,6 @@ $('arquivoMinuta').onchange=async event=>{
 function carregarMinuta(){}
 const novoComOperador=$('novo').onclick;
 $('novo').onclick=()=>{novoComOperador();carregarMinuta();render()};
-const gerarBase=$('gerar').onclick;
-$('gerar').onclick=()=>{carregarMinuta();if(!val('modelo')||folhaPronta())gerarBase()};
 function escopoCompleto(){return [val('escopo'),val('escopoExtra')].filter(Boolean).join('\n')}
 function hojeLocal(){
   const d=new Date();

@@ -162,3 +162,65 @@ $('sairOp').onclick = async () => {
 };
 $('entrarOp').disabled = !pronto;
 exibirPainel();
+
+const recuperar = $('pedirRecuperacao');
+const redefinir = $('redefinirSenha');
+const enderecoPainel = 'https://ghdeveloper.com.br/painel/';
+const fragmento = new URLSearchParams(window.location.hash.slice(1));
+let tokenRecuperacao = fragmento.get('type') === 'recovery' ? fragmento.get('access_token') : null;
+if (fragmento.has('access_token') || fragmento.has('error') || fragmento.has('error_code')) {
+  window.history.replaceState(null, '', window.location.pathname);
+}
+
+recuperar.disabled = !pronto;
+recuperar.onclick = async () => {
+  const email = $('emailEquipe');
+  if (!email.reportValidity()) return;
+  recuperar.disabled = true;
+  try {
+    await api('/auth/v1/recover?redirect_to=' + encodeURIComponent(enderecoPainel), {
+      method: 'POST', data: { email: email.value.trim() }
+    });
+    aviso('Se o e-mail estiver cadastrado, confira a caixa de entrada e o spam.');
+  } catch {
+    aviso('Não foi possível solicitar a recuperação agora. Tente novamente mais tarde.');
+  } finally {
+    recuperar.disabled = false;
+  }
+};
+
+if (pronto && tokenRecuperacao) {
+  login.hidden = true;
+  redefinir.hidden = false;
+  $('sessaoOp').textContent = 'Escolha uma nova senha para sua conta.';
+} else if (fragmento.has('error') || fragmento.has('error_code') || fragmento.get('type') === 'recovery') {
+  aviso('O link de recuperação é inválido ou expirou. Solicite outro.');
+}
+
+redefinir.onsubmit = async event => {
+  event.preventDefault();
+  if (!pronto || !tokenRecuperacao) return;
+  const senha = $('novaSenha').value;
+  if (senha !== $('confirmarSenha').value) {
+    aviso('As senhas precisam ser iguais.');
+    return;
+  }
+  const botao = redefinir.querySelector('button[type="submit"]');
+  botao.disabled = true;
+  try {
+    await api('/auth/v1/user', {
+      method: 'PUT', token: tokenRecuperacao, data: { password: senha }
+    });
+  } catch {
+    aviso('Não foi possível salvar a senha. Confira se ela é diferente da anterior e se o link ainda está válido.');
+    botao.disabled = false;
+    return;
+  }
+  try { await api('/auth/v1/logout?scope=local', { method: 'POST', token: tokenRecuperacao }); }
+  catch {}
+  tokenRecuperacao = null;
+  redefinir.reset();
+  redefinir.hidden = true;
+  exibirPainel();
+  aviso('Senha atualizada. Entre com seu e-mail e a nova senha.');
+};

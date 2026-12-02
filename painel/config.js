@@ -1,3 +1,2 @@
-// Use apenas a chave publishable do projeto Supabase.
-export const projectUrl = '';
-export const publishableKey = '';
+export const projectUrl = 'https://vitpfwedwqyvcyqaeyfh.supabase.co';
+export const publishableKey = 'sb_publishable_2b8DtMbjVyw5sKYxbLmK4w_sQN-uIuU';

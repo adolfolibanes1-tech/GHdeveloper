@@ -1,0 +1,367 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GHdeveloper • Atendimento</title><style>:root{font-family:system-ui;color:#182d34;background:#f3f5f4}*{box-sizing:border-box}body{margin:0}header{background:#142e36;color:white;padding:24px}header b{color:#e4ac80}main{max-width:1000px;margin:auto;padding:18px}nav{display:flex;gap:8px;overflow:auto;padding:12px 0;position:sticky;top:0;background:#f3f5f4;z-index:2}button{background:#176d70;color:white;border:0;border-radius:10px;padding:13px 17px;font:inherit;cursor:pointer;min-height:46px}nav button{white-space:nowrap;background:#dfe9e7;color:#153f42}nav button.active{background:#176d70;color:white}section{display:none}section.active{display:block}.card{background:white;padding:22px;border:1px solid #dce4e2;border-radius:15px;margin:12px 0}h2{margin-top:0}label{display:block;margin:14px 0 5px;font-weight:600}input,textarea,select{display:block;width:100%;padding:12px;border:1px solid #aebfbc;border-radius:8px;font:inherit;background:white}textarea{min-height:90px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.note{font-size:.9rem;color:#526867}.tag{display:inline-block;background:#ffeddb;color:#77451c;padding:6px 10px;border-radius:8px}summary{cursor:pointer;padding:10px 0;color:#176d70}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.photo{max-height:150px;max-width:100%;border-radius:8px}#total{font-size:1.7rem;font-weight:bold}pre{white-space:pre-wrap;font:inherit}.row{border-bottom:1px solid #ddd;padding:12px 0}.danger{color:#9d342c}@media(max-width:620px){.grid{grid-template-columns:1fr}.card{padding:16px}header{padding:20px}main{padding:12px}}@media print{header,nav,.actions,section{display:none!important}#printArea{display:block!important;white-space:pre-wrap}body{background:white}}#printArea{display:none}
+:root{color-scheme:light}
+input,textarea,select,option{color:#142e36;background-color:#fff;-webkit-text-fill-color:#142e36;caret-color:#142e36}
+input::placeholder,textarea::placeholder{color:#526867;-webkit-text-fill-color:#526867;opacity:1}
+input:disabled,textarea:disabled,select:disabled{color:#334c53;-webkit-text-fill-color:#334c53;background-color:#edf2f1;opacity:1}
+input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #176d70;outline-offset:2px}
+#sessaoOp{color:#142e36;font-weight:700}
+[hidden]{display:none!important} #aviso:not(:empty){position:sticky;bottom:0;background:#fff4e3;color:#592e13;padding:12px;z-index:3} </style>
+<header><b>GHdeveloper</b><h1>Atendimento guiado</h1><span>Da primeira conversa à conferência do contrato</span></header><main><p class="note">Salve o atendimento no histórico antes de sair. Os anexos precisam ser selecionados novamente ao reabrir.</p><div class="card" id="chamadasEquipe" hidden><h2>Chamadas de serviço</h2><p class="note">Cada novo atendimento recebe um protocolo. Salve e reabra os seus atendimentos associados ao login da equipe.</p><button id="guardarChamada">Salvar chamada no histórico</button><div id="historicoChamadas"></div></div><nav id="nav" hidden></nav><div id="pages">
+<section><div class="card" id="operadorBox"><h2>Acesso da equipe</h2><form id="loginEquipe"><label for="emailEquipe">E-mail</label><input id="emailEquipe" type="email" autocomplete="username" required><label for="senhaEquipe">Senha</label><input id="senhaEquipe" type="password" autocomplete="current-password" required><button id="entrarOp" type="submit" disabled>Entrar</button></form><input id="opNome" type="hidden"><div class="actions"><button id="sairOp" hidden>Sair</button></div><p id="sessaoOp" role="status"></p></div><div class="card" id="dadosCliente" hidden><h2>1. Vamos conhecer o cliente</h2><div class="grid"><div><label>Consultor</label><input id="consultor" readonly><label>Cliente ou nome da empresa</label><input id="cliente"><label>Contato do cliente</label><input id="contato" type="tel"></div><div><label>Site, se houver</label><input id="site" type="url"><label>Tipo de cliente</label><select id="tipo"><option>Empresa</option><option>Pessoa física</option></select><label>CPF ou CNPJ — completar no contrato</label><input id="documento"></div></div><details><summary>Completar dados para o contrato</summary><label>Razão social ou nome completo</label><input id="razao"><label>Endereço completo</label><input id="endereco"><label>Nome e identificação de quem assina</label><input id="responsavel"><label>E-mail</label><input id="email" type="email"></details></div></section>
+<section><div class="card"><h2>2. Ouvir e entender</h2><label>Como começou a conversa?</label><select id="rota"><option>O cliente procurou ajuda</option><option>O consultor iniciou o contato</option></select><details open><summary>Apoio para conversar</summary><p><b>Cliente procura:</b> “Me conta o que está acontecendo e o que você gostaria de melhorar.”</p><p><b>Consultor inicia:</b> “Posso compartilhar uma observação e entender como isso funciona hoje para vocês?”</p><p>Pergunte quando acontece e como afeta a rotina. Adapte as frases à conversa.</p></details><label>O que o cliente contou?</label><fieldset><legend>Situações do cliente</legend><label><input type="checkbox" style="display:inline;width:auto" id="nec0"> Recebo pedidos de horário pelo WhatsApp</label><label><input type="checkbox" style="display:inline;width:auto" id="nec1"> Preciso divulgar uma oferta</label><label><input type="checkbox" style="display:inline;width:auto" id="nec2"> Respondo as mesmas perguntas</label><label><input type="checkbox" style="display:inline;width:auto" id="nec3"> Perco contatos ou digito tudo à mão</label><label><input type="checkbox" style="display:inline;width:auto" id="nec4"> Minha empresa ainda não tem site</label><label><input type="checkbox" style="display:inline;width:auto" id="nec5"> Não sei por onde começar</label><label><input type="checkbox" style="display:inline;width:auto" id="nec6"> Meu site é difícil de usar no celular</label><label><input type="checkbox" style="display:inline;width:auto" id="nec7"> Meu negócio é difícil de achar no Google</label><label><input type="checkbox" style="display:inline;width:auto" id="nec8"> Minha ficha está incompleta</label><label><input type="checkbox" style="display:inline;width:auto" id="nec9"> Não sei quantos clicam ou preenchem</label><label><input type="checkbox" style="display:inline;width:auto" id="nec10"> Preciso corrigir ou atualizar conteúdo</label><label><input type="checkbox" style="display:inline;width:auto" id="nec11"> Preciso colocar o site no ar</label><label><input type="checkbox" style="display:inline;width:auto" id="nec12"> Quero começar a anunciar</label><label><input type="checkbox" style="display:inline;width:auto" id="nec13"> Já anuncio e preciso acompanhar</label></fieldset><p id="ordemSugerida"></p><div id="sugestoes"></div><textarea id="necessidade" placeholder="Registre em uma frase o que o cliente precisa."></textarea><label>O que o cliente quer resolver primeiro?</label><input id="prioridade"><label for="dependenciaOpcao">Pré-requisito identificado pelo operador</label><select id="dependenciaOpcao"><option value="">Selecione…</option><option value="0">Nenhum identificado</option><option value="1">Criar um site primeiro</option><option value="2">Melhorar o site atual primeiro</option><option value="3">Obter acessos ou aprovações</option><option value="4">Configurar medição ou CRM primeiro</option></select><label for="dependencia">Detalhe o pré-requisito</label><input id="dependencia" list="detalhesDependencia" placeholder="Escolha uma sugestão ou escreva um detalhe"><datalist id="detalhesDependencia"></datalist><label><input id="entendido" type="checkbox" style="display:inline;width:auto"> Confirmei com o cliente se entendi a necessidade</label></div></section>
+<section><div class="card"><h2>3. Mostrar a melhoria</h2><label for="exemplo">Exemplo de serviço</label><select id="exemplo"><option value="">Selecione…</option><option value="0">Agendamento</option><option value="1">Landing page</option><option value="2">Chatbot</option><option value="3">Integração de contatos</option><option value="4">Site institucional</option><option value="5">Auditoria digital</option><option value="6">Otimização mobile</option><option value="7">SEO básico</option><option value="8">Perfil da Empresa no Google</option><option value="9">Medição de conversões</option><option value="10">Manutenção de site</option><option value="11">Domínio e hospedagem</option><option value="12">Configuração de tráfego pago</option><option value="13">Gestão de tráfego pago</option></select><p id="exemploDetalhe" class="note"></p><p class="note">As sugestões já estão no rascunho. Desmarque os serviços que ficam para depois.</p><input type="hidden" id="foraDaProposta"><div id="servicosSugeridos"></div><details><summary>Revisar o texto da proposta</summary><div class="grid"><div><label>Como está hoje</label><select id="estadoAtual"><option value="">Selecione a situação atual</option><option>Ainda não tem essa solução</option><option>Tem, mas não atende à necessidade</option><option>Tem, mas parou de funcionar</option><option>Funciona e precisa melhorar</option><option>A situação ainda precisa ser avaliada</option></select><textarea id="antes"></textarea></div><div><label>O que vamos melhorar</label><textarea id="depois"></textarea></div></div><label for="beneficio">Como isso pode ajudar?</label><textarea id="beneficio"></textarea><label for="escopo">O que está incluído?</label><textarea id="escopo"></textarea></details><label for="escopoExtra">Entregáveis adicionais</label><textarea id="escopoExtra" placeholder="Ex.: mais uma página, formulário extra ou integração"></textarea><label><input type="checkbox" id="analise" style="width:auto;display:inline"> Precisamos conferir um ponto antes de fechar</label><fieldset><legend>Materiais e informações a solicitar</legend><label><input type="checkbox" style="display:inline;width:auto" id="mat0"> Fotos</label><label><input type="checkbox" style="display:inline;width:auto" id="mat1"> Logotipo e identidade visual</label><label><input type="checkbox" style="display:inline;width:auto" id="mat2"> Horário de funcionamento</label><label><input type="checkbox" style="display:inline;width:auto" id="mat3"> Endereço e áreas atendidas</label><label><input type="checkbox" style="display:inline;width:auto" id="mat4"> Textos e lista de serviços</label><label><input type="checkbox" style="display:inline;width:auto" id="mat5"> Preços e condições comerciais</label><label><input type="checkbox" style="display:inline;width:auto" id="mat6"> Acesso autorizado a site, domínio ou CRM</label><label><input type="checkbox" style="display:inline;width:auto" id="mat7"> Acesso autorizado à conta de anúncios</label><label><input type="checkbox" style="display:inline;width:auto" id="mat8"> Política de privacidade e canais de contato</label></fieldset><label for="pendencia">Outros materiais ou informações</label><textarea id="pendencia"></textarea><label><input type="checkbox" id="imagensObrigatorias" style="display:inline;width:auto"> Imagens necessárias para iniciar o serviço</label><p class="note">Quando exigidas, a contagem da etapa começa após anexar e confirmar todas as imagens necessárias e cumprir as demais condições acordadas.</p><label for="imagensRecebidas">Data de anexação confirmada pelo operador</label><input id="imagensRecebidas" type="date"><label>Fotos, capturas de tela e logomarca</label><input id="fotos" type="file" accept="image/*" multiple><div id="preview"></div><p class="note">Visualização local. As imagens não são analisadas automaticamente.</p><p>“Isso atende ao que você precisa ou falta alguma coisa?”</p></div></section>
+<section><div class="card"><h2>4. Orçamento e negociação</h2><p class="note">O rascunho usa os serviços incluídos em Melhorias, com preço de tabela e dias úteis de referência. Remover um item aqui mantém a necessidade registrada na Conversa.</p><details><summary>Tabela por serviço</summary><p class="note">Preços aprovados da GHdeveloper. Os dias são referências internas em dias úteis. Nos serviços mensais, os dias indicam mobilização inicial. Informe a vigência e a verba de mídia separadamente.</p><div id="catalogo"></div></details><label for="servicoTabela">Selecionar serviço da tabela</label><select id="servicoTabela"><option value="">Selecione…</option><option value="0">Agendamento</option><option value="1">Landing page</option><option value="2">Chatbot</option><option value="3">Integração de contatos</option><option value="4">Site institucional</option><option value="5">Auditoria digital</option><option value="6">Otimização mobile</option><option value="7">SEO básico</option><option value="8">Perfil da Empresa no Google</option><option value="9">Medição de conversões</option><option value="10">Manutenção de site</option><option value="11">Domínio e hospedagem</option><option value="12">Configuração de tráfego pago</option><option value="13">Gestão de tráfego pago</option><option value="14">Presença Local</option><option value="15">Captação Digital</option><option value="16">Atendimento Organizado</option><option value="17">Cuidado Mensal (mensal)</option><option value="18">Tráfego e Conversão (mensal)</option></select><label>Descrição do serviço</label><input id="item"><div class="grid"><div><label>Valor de tabela (R$)</label><input id="preco" type="number" min="0" step="0.01"></div><div><label>Quantidade</label><small>Use 1 para um serviço único. Aumente apenas para repetir a mesma unidade, com igual preço e prazo.</small><input id="qtd" type="number" min="1" step="1" value="1"></div></div><label for="diasItem">Dias úteis por unidade</label><input id="diasItem" type="number" min="0" step="1"><button id="add" style="margin-top:15px">Adicionar serviço</button><div id="itens"></div><label for="ajusteFinal">Ajuste final ou item que faltou</label><textarea id="ajusteFinal"></textarea><label for="diasAjuste">Dias úteis adicionais</label><input id="diasAjuste" type="number" min="0" step="1" value="0"><p id="estimativa"></p><label for="prazo">Prazo acordado após revisar o escopo</label><input id="prazo" placeholder="Calcule após incluir os ajustes"><button id="aplicarPrazo">Usar estimativa</button><div class="grid"><div><label>Desconto solicitado (%)</label><input id="desconto" type="number" min="0" max="11.5" step="0.1" value="0"><p class="note">Desconto máximo de 11,5%, mediante acordo prévio.</p><input id="limite" type="hidden"><label><input id="descontoAcordado" type="checkbox" style="display:inline;width:auto"> Condições de desconto acordadas previamente</label></div><div><input id="minimo" type="hidden"><label>Forma de pagamento</label><select id="pagamento"><option>A combinar</option><option>Pix</option><option>Dinheiro</option><option>Cartão</option><option>Transferência</option></select></div></div><label>Condições: entrada, parcelas e vencimentos</label><textarea id="condicoes"></textarea><p id="total"></p><p id="regra"></p><p id="comissao"></p><p class="note">Comissão de 20% sobre os serviços: metade na entrada e metade no pagamento final. Verba de anúncio e outros custos não entram nesta lista de serviços.</p><div id="discriminacao"></div><label>Despesas externas, se houver</label><textarea id="extras" placeholder="Identifique valor, frequência e responsável pelo pagamento."></textarea></div></section>
+<section><div class="card"><h2>5. Contrato e assinatura</h2><p>“Vamos conferir os serviços, o prazo, o valor e o pagamento antes de enviar o contrato.”</p><p class="tag">Minuta de preenchimento • não substitui seu contrato completo</p><div class="actions"></div><label for="dataContrato">Data do contrato</label><input type="date" id="dataContrato"><fieldset><legend>Testemunha 1 (opcional)</legend><label><input id="operadorTestemunha" type="checkbox" style="display:inline;width:auto"> Operador indicado como testemunha, quando não for parte</label><label for="nomeTestemunha">Nome</label><input id="nomeTestemunha"><label for="cpfTestemunha">CPF</label><input id="cpfTestemunha"><p class="note">Se o operador for o administrador e contratado, indique outra pessoa.</p></fieldset><label>Modelo completo do contrato</label><textarea id="modelo" style="min-height:180px" placeholder="Cole aqui o texto completo do seu contrato aprovado. Use os campos indicados abaixo."></textarea><p class="note">Cole a minuta aprovada e revise os campos em aberto antes de gerar a prévia.</p><p class="note">Campos adicionais: {{cliente}}, {{documento}}, {{endereco}}, {{responsavel}}, {{servicos}}, {{prazo}}, {{valor}}, {{pagamento}}, {{condicoes}}, {{extras}}, {{numero}}</p><button id="gerar">Gerar prévia preenchida</button><pre id="contrato"></pre><label>Foto da página assinada ou contrato completo</label><input id="assinatura" type="file" accept="image/*,application/pdf" multiple><div id="assinaturas"></div><p class="note">Guarde o contrato completo enviado e vincule a página assinada ao mesmo número e versão. A foto não autentica automaticamente a assinatura.</p><label><input id="conferido" type="checkbox" style="width:auto;display:inline"> Conferi a página, a identificação do contrato e os campos preenchidos</label><p id="statusAss"></p><label>Pagamento</label><select id="pago"><option>Aguardando pagamento</option><option>Entrada recebida</option><option>Pagamento integral recebido</option></select></div></section>
+<section><div class="card"><h2>6. Resumo e próximos passos</h2><label>Situação do atendimento</label><select id="status"><option>Em conversa</option><option>Aguardando análise</option><option>Proposta preparada</option><option>Proposta enviada</option><option>Aguardando aceite</option><option>Contratado</option></select><label>Próximo contato combinado</label><input id="retorno" type="datetime-local"><pre id="resumo"></pre><div class="actions"><button id="copiar">Copiar resumo</button><button id="whats">Abrir WhatsApp comercial</button><button id="exportar">Exportar atendimento</button><button id="imprimir">Imprimir / salvar PDF</button></div><p class="note">WhatsApp abre uma mensagem para o número comercial da GHdeveloper: (13) 99169-6678. Confira antes de enviar. Exportação não inclui as imagens; guarde os anexos separadamente.</p><label for="emailArquivo">E-mail de documentação</label><input id="emailArquivo" type="email" placeholder="Informe o endereço que arquiva as ordens"><div class="actions"><button id="baixarOS">Baixar folha de serviço</button><button id="emailOS">Preparar e-mail da folha de serviço</button></div><p class="note">Nesta versão, baixe a folha e anexe ao rascunho. O envio automático exige integração com um servidor de e-mail.</p><label>Restaurar atendimento exportado</label><input id="importar" type="file" accept="application/json"><button id="novo" style="margin-top:15px;background:#70534a">Novo atendimento</button></div></section></div><div class="actions" hidden><button id="voltar">Voltar</button><button id="avancar">Continuar</button></div><p id="aviso" role="status"></p></main><div id="printArea"></div>
+<script>
+const $=id=>document.getElementById(id),fields=[...document.querySelectorAll('input[id],textarea[id],select[id]')].filter(x=>x.type!=='file'&&!['emailArquivo','emailEquipe','senhaEquipe'].includes(x.id)&&!['opNome','opCodigo'].includes(x.id)), key='gh-operacional-equipe';let itens=[],step=0,numero='GH-'+crypto.randomUUID(),assinada=false;const nomes=['Cliente','Conversa','Melhorias','Orçamento','Contrato','Resumo'],fmt=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});let urls=[];
+function val(id){return $(id).value.trim()}function num(id){return Number(val(id))||0}function aviso(s){$('aviso').textContent=s}function pacote(){return{version:1,numero,itens,fields:Object.fromEntries(fields.map(e=>[e.id,e.type==='checkbox'?e.checked:e.value]))}}function salvar(){}function restaurar(d){if(d.version!==1||!Array.isArray(d.itens)||!d.fields)throw Error();numero=String(d.numero);itens=d.itens.filter(x=>typeof x.nome==='string'&&Number.isFinite(x.preco)&&x.preco>=0&&Number.isInteger(x.qtd)&&x.qtd>=1);for(const e of fields)if(e.id in d.fields){if(e.type==='checkbox')e.checked=!!d.fields[e.id];else e.value=String(d.fields[e.id])}$('conferido').checked=false;render()}
+function descontoValido(){const d=num("desconto");return d===0 || (d>0&&d<=11.5&&d<=11.5&&$("descontoAcordado").checked)}
+function conta(){let base=itens.reduce((s,x)=>s+x.preco*x.qtd,0),desc=descontoValido()?num('desconto'):0,total=base*(1-desc/100);let msg=!itens.length?'Adicione os serviços.':!descontoValido()?'Desconto não aplicado: confira acordo e teto de até 11,5%.':$('analise').checked?'Há ponto pendente de análise: não confirmar fechamento completo.':'Orçamento calculado com as condições informadas.';return{base,total,msg}}
+function resumo(){let c=conta();return `GHdeveloper • Proposta ${numero}\nCliente: ${val('razao')||val('cliente')}\nContato: ${val('contato')}\nConsultor: ${val('consultor')}\n\nComo está hoje: ${typeof situacaoDaProposta==='function'?situacaoDaProposta():val('antes')}\nO que vamos melhorar: ${val('depois')}\nBenefício esperado: ${val('beneficio')}\nIncluído: ${val('escopo')}\n\n${itens.map(x=>x.nome+' • '+x.qtd+' × '+fmt(x.preco)).join('\n')}\nTotal dos serviços: ${fmt(c.total)}\nDesconto: ${num('desconto')}%\nPrazo: ${val('prazo')}\nPagamento: ${val('pagamento')}\nCondições: ${val('condicoes')}\nCustos separados: ${val('extras')}\n${$('analise').checked?'Pendente de avaliação: '+val('pendencia'):''}\nValidação: ${c.msg}\nSituação: ${val('status')}\nPróximo contato: ${val('retorno')||'A combinar'}`}
+function render(){let c=conta();$('itens').replaceChildren();itens.forEach((x,i)=>{let r=document.createElement('div');r.className='row';let s=document.createElement('span');s.textContent=x.nome+' • '+x.qtd+' × '+fmt(x.preco)+' = '+fmt(x.qtd*x.preco)+' • '+(Number.isInteger(x.dias)?x.dias+' dia(s) útil(eis) por unidade':'prazo a definir')+' ';let b=document.createElement('button');b.textContent='Remover';b.disabled=$('opNome').value==='';b.onclick=()=>{
+if(Number.isInteger(x.conversaId)){
+  incluirNaProposta(x.conversaId,false);
+  return;
+}
+itens.splice(i,1);$('prazo').value='';$('contrato').textContent='';render();salvar()};r.append(s,b);$('itens').append(r)});$('total').textContent=fmt(c.total);$('regra').textContent=c.msg;$('comissao').textContent='Comissão prevista: '+fmt(c.total*.2);$('resumo').textContent=resumo();$('statusAss').textContent=assinada?($('conferido').checked?'Documento conferido manualmente.':'Assinatura recebida, aguardando conferência.'):'Aguardando anexo da assinatura.'}
+function ir(n){step=Math.max(0,Math.min(5,n));document.querySelectorAll('section').forEach((e,i)=>e.classList.toggle('active',i===step));[...$('nav').children].forEach((e,i)=>e.classList.toggle('active',i===step));render();window.scrollTo(0,0)}nomes.forEach((n,i)=>{let b=document.createElement('button');b.textContent=(i+1)+'. '+n;b.onclick=()=>ir(i);$('nav').append(b)});$('voltar').onclick=()=>ir(step-1);$('avancar').onclick=()=>ir(step+1);fields.forEach(e=>e.addEventListener('input',()=>{$('contrato').textContent='';render();salvar()}));$('add').onclick=()=>{if(!val('item')||val('preco')===''||num('preco')<=0||!Number.isInteger(num('qtd'))||num('qtd')<1)return aviso('Informe o serviço, um preço maior que zero e quantidade inteira.');itens.push({nome:val('item'),preco:num('preco'),qtd:num('qtd'),dias:Number(val('diasItem')),tipo:catalogo[Number(val('servicoTabela'))]?.[7]&&/\(mensal\)$/.test(val('item'))?'mensal':'unico',entregaveis:escopoCompleto()});$('item').value='';$('preco').value='';render();salvar();aviso('Serviço adicionado.')};
+
+function fotos(input,target){$(target).replaceChildren();for(const f of input.files){let p=document.createElement('p');p.textContent=f.name;$(target).append(p);if(f.type.startsWith('image/')){let img=document.createElement('img'),u=URL.createObjectURL(f);urls.push(u);img.src=u;img.className='photo';img.alt='Anexo selecionado';$(target).append(img)}}}$('fotos').onchange=()=>fotos($('fotos'),'preview');$('assinatura').onchange=()=>{assinada=$('assinatura').files.length>0;$('conferido').checked=false;fotos($('assinatura'),'assinaturas');render()};$('conferido').onchange=()=>{if(!assinada){$('conferido').checked=false;aviso('Anexe o documento antes de marcar a conferência.')}render();salvar()};
+$('gerar').onclick=()=>{if(!descontoValido())return aviso('Revise o desconto antes de gerar o contrato.');if(!val('modelo'))return aviso('Cole a minuta aprovada no campo Modelo de contrato.');if(!val('razao')||!val('documento')||!val('endereco')||!val('responsavel')||!itens.length||!val('prazo')||!val('condicoes'))return aviso('Complete os dados do contrato, serviços, prazo e condições.');let d={cliente:val('razao'),documento:val('documento'),endereco:val('endereco'),responsavel:val('responsavel'),servicos:itens.map(x=>x.nome+' ('+x.qtd+')').join('; ')+'\nIncluído: '+val('escopo'),prazo:val('prazo'),valor:fmt(conta().total),pagamento:val('pagamento'),condicoes:val('condicoes'),extras:val('extras'),numero};let t=preencherMinuta(val('modelo')).replace(/\{\{(\w+)\}\}/g,(m,k)=>d[k]??m);$('contrato').textContent='PRÉVIA PARA CONFERÊNCIA • '+numero+'\n\n'+t;aviso('Prévia gerada. Confira todos os campos. Alterações posteriores exigem gerar novamente. Esta prévia não é um contrato assinado.')};
+$('copiar').onclick=async()=>{try{await navigator.clipboard.writeText(resumo());aviso('Resumo copiado.')}catch{aviso('Não foi possível copiar automaticamente. Selecione o texto do resumo.')}};$('whats').onclick=()=>window.open('https://wa.me/5513991696678?text='+encodeURIComponent(resumo()),'_blank','noopener');function baixar(texto,nome){let u=URL.createObjectURL(new Blob([texto],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=nome;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}$('exportar').onclick=()=>baixar(JSON.stringify(pacote(),null,2),numero+'.json');$('imprimir').onclick=()=>{$('printArea').textContent=$('contrato').textContent||resumo();window.print()};$('importar').onchange=async()=>{try{restaurar(JSON.parse(await $('importar').files[0].text()));assinada=false;$('assinatura').value='';$('fotos').value='';$('assinaturas').replaceChildren();$('preview').replaceChildren();$('contrato').textContent='';render();salvar();aviso('Atendimento restaurado. Selecione os anexos novamente.')}catch{aviso('Arquivo de atendimento inválido.')}};$('novo').onclick=()=>{if(confirm('Iniciar outro atendimento? Salve o atual antes de continuar.')){fields.forEach(e=>{if(e.type==='checkbox')e.checked=false;else if(e.tagName==='SELECT')e.selectedIndex=0;else e.value=''});$('qtd').value='1';$('desconto').value='0';itens=[];numero='GH-'+crypto.randomUUID();assinada=false;['assinatura','fotos'].forEach(id=>$(id).value='');['preview','assinaturas','contrato'].forEach(id=>$(id).replaceChildren());salvar();ir(0)}};ir(0);
+</script>
+
+<script>
+
+const catalogo = [["Agendamento", "Recebo pedidos de horário pelo WhatsApp", "Configurar agenda com serviços, horários e confirmação", "Diminuir trocas de mensagens", "Agenda, regras de horário e teste de reserva", 5, 849.9, false], ["Landing page", "Preciso divulgar uma oferta", "Criar página focada em uma oferta com botão ou formulário", "Facilitar pedidos de orçamento", "Uma página responsiva, CTA e teste do formulário", 7, 1199.9, false], ["Chatbot", "Respondo as mesmas perguntas", "Criar fluxo de perguntas frequentes e encaminhamento humano", "Reduzir respostas manuais", "Até 10 perguntas, fluxo e teste de encaminhamento", 7, 949.9, false], ["Integração de contatos", "Perco contatos ou digito tudo à mão", "Enviar contatos do formulário ao CRM", "Organizar e acompanhar oportunidades", "Um formulário, um CRM, mapeamento e teste", 5, 649.9, false], ["Site institucional", "Minha empresa ainda não tem site", "Criar site institucional responsivo", "Apresentar serviços e facilitar contato", "Até 5 páginas, navegação e formulário", 12, 2799.9, false], ["Auditoria digital", "Não sei por onde começar", "Avaliar o site e listar melhorias por prioridade", "Decidir onde investir primeiro", "Relatório com evidências e recomendações", 3, 349.9, false], ["Otimização mobile", "Meu site é difícil de usar no celular", "Ajustar layout e navegação mobile", "Facilitar a navegação", "Ajustes em até 3 páginas e testes", 5, 649.9, false], ["SEO básico", "Meu negócio é difícil de achar no Google", "Configurar títulos, descrições e indexação", "Melhorar a descoberta das páginas", "Até 5 páginas e indicação de indexação", 5, 549.9, false], ["Perfil da Empresa no Google", "Minha ficha está incompleta", "Organizar informações, serviços e fotos", "Facilitar contato e localização", "Revisão de uma ficha e orientações", 4, 449.9, false], ["Medição de conversões", "Não sei quantos clicam ou preenchem", "Configurar eventos de clique e formulário", "Medir o resultado das ações", "Até 3 eventos, testes e instruções", 4, 549.9, false], ["Manutenção de site", "Preciso corrigir ou atualizar conteúdo", "Aplicar correções e publicar conteúdo aprovado", "Manter informações corretas", "Um lote de até 5 alterações com revisão", 3, 349.9, false], ["Domínio e hospedagem", "Preciso colocar o site no ar", "Configurar domínio e publicação", "Disponibilizar o site com endereço próprio", "Um domínio, publicação e verificação HTTPS", 3, 299.9, false], ["Configuração de tráfego pago", "Quero começar a anunciar", "Preparar uma campanha em uma plataforma", "Começar a captar contatos e medir interesse", "Uma campanha inicial, configuração e testes", 5, 649.9, false], ["Gestão de tráfego pago", "Já anuncio e preciso acompanhar", "Acompanhar e otimizar campanhas durante o período acordado", "Acompanhar custos e qualidade dos contatos", "Gestão mensal, otimização e um relatório por mês", 3, 949.9, true], ["Presença Local", "", "", "", "Site institucional, Perfil da Empresa no Google e configuração de domínio", 19, 3249.9, false], ["Captação Digital", "", "", "", "Landing page, integração com CRM e medição", 16, 2149.9, false], ["Atendimento Organizado", "", "", "", "Agendamento, chatbot e integração com CRM", 17, 2149.9, false], ["Cuidado Mensal", "", "", "", "Até 3 ajustes simples de conteúdo por mês e verificação dos formulários", 3, 489.9, true], ["Tráfego e Conversão", "", "", "", "Gestão de anúncios, relatório mensal e até 2 ajustes na página de destino", 3, 1289.9, true]];
+function acompanharSelecao(id, fn) {
+  $(id).addEventListener('change', () => {
+    if (val(id) === '') return;
+    fn(catalogo[Number(val(id))], Number(val(id)));
+    $('contrato').textContent = '';
+    render();
+    salvar();
+  });
+}
+
+function lerPreferencia(k){try{return localStorage.getItem(k)||''}catch{return ''}}
+function guardarPreferencia(k,v){try{localStorage.setItem(k,v)}catch{aviso('Este navegador não permitiu guardar a preferência.')}}
+catalogo.forEach((r,i)=>{
+  const linha=document.createElement('div');
+  linha.className='row';
+  const label=document.createElement('label');
+  label.htmlFor='tarifa-'+i;
+  label.textContent=r[0]+' · '+r[5]+' dias úteis de referência'+(r[7]?' · valor mensal':' · valor unitário');
+  const escopo=document.createElement('p');
+  escopo.className='note';escopo.textContent=r[4];
+  const preco=document.createElement('input');
+  preco.id=label.htmlFor;preco.type='number';preco.required=true;preco.min='0';preco.step='0.01';preco.placeholder='Informe o valor';
+  preco.value=lerPreferencia('gh-v5-tarifa-'+i)||r[6].toFixed(2);
+  preco.addEventListener('change',()=>{
+    if(!preco.checkValidity() || Number(preco.value)<=0){
+      preco.value=lerPreferencia('gh-v5-tarifa-'+i)||r[6].toFixed(2);
+      return aviso('Informe um preço de tabela maior que zero.');
+    }
+    guardarPreferencia('gh-v5-tarifa-'+i,preco.value);
+    if(val('servicoTabela')===String(i)) $('preco').value=preco.value;
+    for(const item of itens.filter(x=>x.conversaId===i)) item.preco=Number(preco.value);
+    $('contrato').textContent='';
+    render();salvar();
+  });
+  linha.append(label,escopo,preco);$('catalogo').append(linha);
+});
+function selecionarServico(r,i){
+  $('item').value=r[0]+(r[7]?' (mensal)':'');
+  $('diasItem').value=r[5];$('preco').value=$('tarifa-'+i).value;
+}
+acompanharSelecao('servicoTabela',selecionarServico);
+function prazoEstimado(){
+  if(!itens.length || itens.some(x=>!Number.isInteger(x.dias)||x.dias<0)) return null;
+  if(!$('diasAjuste').checkValidity())return null;
+  return itens.reduce((n,x)=>n+x.dias*x.qtd,num('diasAjuste'));
+}
+function condicaoImagens(){
+  return !$('imagensObrigatorias').checked ? 'Sem pendência de imagens indicada' :
+    val('imagensRecebidas')?'Anexação de imagens confirmada em '+val('imagensRecebidas') :
+    'Aguardando anexação e confirmação das imagens necessárias';
+}
+const renderBase=render;
+render=function(){
+  renderBase();
+  const dias=prazoEstimado();
+  $('estimativa').textContent=(dias===null?'Defina os dias de cada item para estimar o prazo.':
+    'Estimativa sequencial: '+dias+' dia(s) útil(eis), incluindo ajustes.')+' '+condicaoImagens()+'.';
+};
+const addBase=$('add').onclick;
+$('add').onclick=()=>{
+  if(val('diasItem')===''||!$('diasItem').checkValidity())return aviso('Informe os dias úteis do serviço.');
+  const indice=val('servicoTabela');
+  const servico=catalogo[indice];
+  if(servico && itens.some(x=>x.nome===val('item'))) {
+    return aviso('Esse serviço já entrou no orçamento pela Conversa.');
+  }
+  if(servico && foraDaProposta().includes(Number(indice)) && selecionados().includes(Number(indice)) && val('item')===nomeServico(servico)) {
+    return aviso('Inclua este serviço em Melhorias para usar a sugestão na proposta.');
+  }
+  const anterior=itens.length;addBase();
+  if(itens.length>anterior && servico) itens.at(-1).entregaveis=servico[4];
+  if(itens.length>anterior){$('prazo').value='';$('contrato').textContent='';render();salvar()}
+};
+$('aplicarPrazo').onclick=()=>{
+  const dias=prazoEstimado();
+  if(dias===null)return aviso('Defina os dias dos serviços e dos ajustes.');
+  $('prazo').value=dias+' dia(s) útil(eis) após o cumprimento das condições de início acordadas.';
+  $('prazo').dispatchEvent(new Event('input'));
+};
+for(const id of ['ajusteFinal','diasAjuste']) $(id).addEventListener('input',()=>{$('prazo').value='';render();salvar()});
+const resumoBase=resumo;
+const descontoEfetivo=()=>descontoValido()?num('desconto'):0;
+resumo=function(){
+  return resumoBase().replace('Desconto: '+num('desconto')+'%', 'Desconto aplicado: '+descontoEfetivo()+'%')+
+   '\nPrioridade do cliente: '+val('prioridade')+'\nPré-requisito técnico: '+dependenciaTexto()+
+   '\nAjuste final: '+val('ajusteFinal')+'\n'+condicaoImagens();
+};
+function dependenciaTexto(){
+  return [val('dependenciaOpcao')!==''?$('dependenciaOpcao').selectedOptions[0].text:'',val('dependencia')].filter(Boolean).join(' — ');
+}
+function linhasServico(){
+  return itens.map(x=>x.nome+' | '+x.qtd+' × '+fmt(x.preco)+' = '+fmt(x.qtd*x.preco)+
+    ' | '+(Number.isInteger(x.dias)?x.dias+' dias úteis por unidade':'dias a definir')+(x.entregaveis?' | '+x.entregaveis:'')).join('\n');
+}
+function folhaServico(){
+  return ['GHdeveloper — Ordem de serviço '+numero,'Cliente: '+(val('razao')||val('cliente')),
+    'Operador: '+val('consultor'),'Necessidade: '+val('necessidade'),'Prioridade: '+val('prioridade'),
+    'Pré-requisito: '+dependenciaTexto(),'Entregáveis: '+escopoCompleto(),'Materiais solicitados: '+materiais(),'Ajuste final: '+val('ajusteFinal'),
+    'Prazo acordado: '+val('prazo'),condicaoImagens(),'','Serviços:',linhasServico(),
+    'Subtotal: '+fmt(conta().base),'Desconto aplicado: '+descontoEfetivo()+'%','Total: '+fmt(conta().total),
+    'Pagamento: '+val('pagamento')+' — '+val('condicoes'),totaisPorTipo(),'Despesas externas: '+val('extras')].join('\n');
+}
+function preencherMinuta(t){
+  const data = val('dataContrato') || hojeLocal();
+  const [ano,mes,dia]=data.split('-');
+  const mesNome=new Intl.DateTimeFormat('pt-BR',{month:'long',timeZone:'UTC'}).format(new Date(data+'T12:00:00Z'));
+  const valores={DIA:dia,MÊS:mesNome,ANO:ano,
+    'NOME OU RAZÃO SOCIAL':val('razao'),'NÚMERO':val('documento'),'ENDEREÇO':val('endereco'),
+    'E-MAIL':val('email'),'TELEFONE':val('contato'),'IDENTIFICAÇÃO':val('responsavel'),
+    'NOME / REPRESENTANTE':val('responsavel')||val('razao')
+  };
+  const nome=val('nomeTestemunha');
+  const cpf=val('cpfTestemunha');
+  const administrador=(nome.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase().startsWith('guilherme henrique'));
+  if(nome&&cpf&&!administrador&&(!$('operadorTestemunha').checked||val('consultor')!=='Guilherme Henrique')){
+    t=t.replace('TESTEMUNHA 1 — Nome e CPF: [ ]',()=> 'TESTEMUNHA 1 — Nome e CPF: '+nome+' — '+cpf);
+  }
+  t=t.replace(/\[([^\]]+)\]/g,(m,k)=>valores[k]||m);
+  const linhas={
+    'Cliente / projeto':(val('razao')||val('cliente'))+' — '+numero,
+    'Serviços selecionados':itens.map(x=>'[x] '+x.nome).join('\n')+'\n'+linhasServico(),
+    'Páginas, funcionalidades, integrações e entregáveis':escopoCompleto(),
+    'Exclusões e dependências técnicas':dependenciaTexto(),
+    'Cronograma, marcos e condições de início':val('prazo')+' '+condicaoImagens()+'. Ajustes finais: '+(val('ajusteFinal')||'a conferir'),
+    'Preço total e validade da proposta':fmt(conta().total)+' | Desconto aplicado: '+descontoEfetivo()+'% | Validade: [ ]',
+    'Entrada, parcelas, vencimentos e meio de pagamento':val('condicoes')+' — '+val('pagamento'),
+    'Custos de domínio, hospedagem, APIs e licenças; responsáveis e periodicidade':val('extras')
+  };
+  return t.split('\n').map(l=>{
+    const i=l.indexOf(':');const k=l.slice(0,i);
+    return Object.hasOwn(linhas,k)&&linhas[k] ? k+': '+linhas[k] : l;
+  }).join('\n');
+}
+function downloadBlob(blob,nome){
+  const u=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=u;a.download=nome;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);
+}
+function folhaPronta(){
+  if(!descontoValido()||!itens.length||!val('prazo')||!(val('cliente')||val('razao'))){
+    aviso('Revise cliente, serviços, prazo e desconto antes de gerar a folha.');return false;
+  }
+  return true;
+}
+$('baixarOS').onclick=()=>{if(folhaPronta())downloadBlob(new Blob([folhaServico()],{type:'text/plain;charset=utf-8'}),numero+'-Ordem-de-servico.txt')};
+$('emailArquivo').value=lerPreferencia('gh-email-documentacao');
+$('emailArquivo').addEventListener('change',()=>{if($('emailArquivo').checkValidity())guardarPreferencia('gh-email-documentacao',val('emailArquivo'))});
+$('emailOS').onclick=()=>{
+  if(!folhaPronta())return;
+  if(!val('emailArquivo')||!$('emailArquivo').checkValidity())return aviso('Informe um e-mail de documentação válido.');
+  const destino=encodeURIComponent(val('emailArquivo')).replace('%40','@');
+  const assunto=encodeURIComponent('GHdeveloper | Ordem de serviço '+numero);
+  window.location.href='mailto:'+destino+'?subject='+assunto+'&body='+encodeURIComponent('Segue a ordem de serviço '+numero+' para arquivamento. Anexe o arquivo baixado antes de enviar.');
+};
+function carregarMinuta(){}
+const novoComOperador=$('novo').onclick;
+$('novo').onclick=()=>{novoComOperador();carregarMinuta();render()};
+const gerarBase=$('gerar').onclick;
+$('gerar').onclick=()=>{carregarMinuta();if(folhaPronta())gerarBase()};
+function escopoCompleto(){return [val('escopo'),val('escopoExtra')].filter(Boolean).join('\n')}
+function hojeLocal(){
+  const d=new Date();
+  return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+}
+function materiais(){
+  return [...document.querySelectorAll('input[id^="mat"]:checked')].map(e=>e.parentElement.textContent.trim()).concat(val('pendencia')||[]).join(', ');
+}
+function selecionados(){
+  return catalogo.map((_,i)=>i).filter(i=>$('nec'+i)?.checked);
+}
+const ordemTecnica=[5,4,11,6,1,0,2,3,7,8,9,10,12,13];
+function atualizarSugestoes(){
+  const ids=selecionados(), ordem=ordemTecnica.filter(i=>ids.includes(i));
+  const regras=[];
+  if(ids.includes(4)&&ids.some(i=>[6,7,9,10].includes(i)))regras.push('Crie o site antes das melhorias ou medições que dependem dele.');
+  if(ids.includes(6)&&ids.some(i=>[12,13].includes(i)))regras.push('Revise a página de destino no celular antes de direcionar anúncios para ela.');
+  if(ids.some(i=>[12,13].includes(i)))regras.push('Para anunciar, confirme o destino dos anúncios e a medição. Se o destino for WhatsApp, um site pode ser dispensável.');
+  if(ids.includes(3))regras.push('Confirme o acesso ao CRM e a origem dos contatos antes da integração.');
+  $('ordemSugerida').textContent=ordem.length ? 'Ordem sugerida: '+ordem.map(i=>catalogo[i][0]).join(' → ')+'. '+regras.join(' ') : '';
+  $('sugestoes').replaceChildren(...ordem.map(i=>{
+    const b=document.createElement('button');
+    b.textContent='Ver exemplo de '+catalogo[i][0];
+    b.disabled=$('opNome').value==='';
+    b.onclick=()=>{$('exemplo').value=String(i);salvar();ir(2)};
+    return b;
+  }));
+}
+const detalhesDependencia={
+  '1':['Definir as páginas e reunir textos, fotos e logomarca.', 'Aprovar a estrutura e o conteúdo antes da publicação.'],
+  '2':['Revisar a página de destino e testar no celular.', 'Corrigir os botões de contato e testar o formulário.'],
+  '3':['Obter acesso ao domínio e à hospedagem.', 'Confirmar acesso ao site, à conta de anúncios ou ao CRM.', 'Aguardar a aprovação dos textos, imagens ou campanha.'],
+  '4':['Configurar e testar a medição de cliques e formulários.', 'Definir de onde virão os contatos e testar o envio ao CRM.']
+};
+function mostrarDetalhesDependencia(){
+  $('detalhesDependencia').replaceChildren(...(detalhesDependencia[val('dependenciaOpcao')]||[])
+    .map(texto=>new Option(texto,texto)));
+}
+$('dependenciaOpcao').addEventListener('change',mostrarDetalhesDependencia);
+function mostrarExemplos(){
+  const ids=selecionados();
+  const anterior=val('exemplo');
+  const opcoes=ids.map(i=>new Option(catalogo[i][0],String(i)));
+  if(!ids.length) opcoes.push(new Option('Escolha um serviço na Conversa',''));
+  $('exemplo').replaceChildren(...opcoes);
+  if(ids.some(i=>String(i)===anterior)) $('exemplo').value=anterior;
+  const exemplo=catalogo[val('exemplo')];
+  $('exemploDetalhe').textContent=exemplo ? exemplo[2]+'. '+exemplo[4]+'.' : '';
+}
+function situacaoDaProposta(){
+  if(!selecionados().some(id=>foraDaProposta().includes(id))) return val('antes');
+  const situacoes=itens.filter(x=>Number.isInteger(x.conversaId)).map(x=>catalogo[x.conversaId][1]);
+  return [val('estadoAtual'),...situacoes].filter(Boolean).join('\n');
+}
+function nomeServico(servico){
+  return servico[0]+(servico[7]?' (mensal)':'');
+}
+function foraDaProposta(){
+  return val('foraDaProposta').split(',').filter(Boolean).map(Number);
+}
+function incluirNaProposta(id,incluir){
+  const excluidos=foraDaProposta().filter(i=>i!==id);
+  if(!incluir) excluidos.push(id);
+  $('foraDaProposta').value=excluidos.join(',');
+  atualizarConversa(false);
+  $('incluirServico'+id)?.focus();
+}
+function mostrarServicosSugeridos(){
+  const excluidos=foraDaProposta();
+  $('servicosSugeridos').replaceChildren(...selecionados().map(id=>{
+    const servico=catalogo[id];
+    const card=document.createElement('div');
+    card.className='row';
+    const titulo=document.createElement('strong');
+    titulo.textContent=servico[0];
+    card.append(titulo);
+    for(const [rotulo,coluna] of [['Problema',1],['Solução',2],['Benefício',3]]) {
+      const linha=document.createElement('div');
+      linha.textContent=rotulo+' — '+servico[coluna];
+      card.append(linha);
+    }
+    const rotulo=document.createElement('label');
+    const incluir=document.createElement('input');
+    incluir.id='incluirServico'+id;
+    incluir.type='checkbox';
+    incluir.style.cssText='display:inline;width:auto';
+    incluir.checked=!excluidos.includes(id);
+    incluir.disabled=$('opNome').value==='';
+    incluir.onchange=()=>incluirNaProposta(id,incluir.checked);
+    rotulo.append(incluir,' Incluir '+servico[0]+' nesta proposta');
+    card.append(rotulo);
+    return card;
+  }));
+}
+function preencherConversa(atualizarDiagnostico=true){
+  const ids=selecionados();
+  const excluidos=foraDaProposta();
+  const incluidos=ids.filter(i=>!excluidos.includes(i));
+  const automaticos=new Map(itens.filter(x=>Number.isInteger(x.conversaId)).map(x=>[x.conversaId,x]));
+  const manuais=itens.filter(x=>!Number.isInteger(x.conversaId));
+  const itensAnteriores=itens;
+  itens=incluidos.map(i=>{
+    const r=catalogo[i];
+    const nome=nomeServico(r);
+    const anterior=automaticos.get(i);
+    if(anterior) return anterior;
+    const existente=manuais.findIndex(x=>x.nome===nome);
+    if(existente>=0) return {...manuais.splice(existente,1)[0],conversaId:i,entregaveis:r[4]};
+    return {conversaId:i,nome,preco:Number($('tarifa-'+i).value)||r[6],qtd:1,
+      dias:r[5],tipo:r[7]?'mensal':'unico',entregaveis:r[4]};
+  }).concat(manuais);
+  if(itens.length!==itensAnteriores.length || itens.some((item,i)=>item!==itensAnteriores[i])) $('prazo').value='';
+  if(atualizarDiagnostico){
+    $('necessidade').value=ids.map(i=>catalogo[i][1]).join('\n');
+    $('antes').value=[val('estadoAtual'),val('necessidade')].filter(Boolean).join('\n');
+  }
+  for(const [campo,coluna] of [['depois',2],['beneficio',3],['escopo',4]]) {
+    const linhas=incluidos.map(i=>catalogo[i][0]+' — '+catalogo[i][coluna]);
+    if(campo==='escopo') linhas.push(...manuais.filter(x=>x.entregaveis).map(x=>x.nome+' — '+x.entregaveis));
+    $(campo).value=linhas.join('\n');
+  }
+}
+function atualizarConversa(atualizarDiagnostico=true){
+  preencherConversa(atualizarDiagnostico);
+  $('contrato').textContent='';
+  render();salvar();
+}
+for(const campo of document.querySelectorAll('input[id^="nec"]')) {
+  campo.addEventListener('change',atualizarConversa);
+}
+$('estadoAtual').addEventListener('change',()=>{
+  $('antes').value=[val('estadoAtual'),val('necessidade')].filter(Boolean).join('\n');
+  salvar();render();
+});
+const restaurarV5=restaurar;
+restaurar=function(d){
+  $('foraDaProposta').value='';
+  restaurarV5(d);
+  if(selecionados().some(i=>!foraDaProposta().includes(i)) && !itens.some(x=>Number.isInteger(x.conversaId))) preencherConversa(false);
+  if(selecionados().some(i=>String(i)===d.fields.exemplo)) $('exemplo').value=d.fields.exemplo;
+  render();
+};
+function totaisPorTipo(){
+  const mensal=itens.filter(x=>x.tipo==='mensal'||/\(mensal\)$/.test(x.nome)).reduce((t,x)=>t+x.preco*x.qtd,0);
+  const fator=1-descontoEfetivo()/100;
+  return 'Serviços únicos: '+fmt((conta().base-mensal)*fator)+' · Mensalidades: '+fmt(mensal*fator)+'/mês';
+}
+const renderV3=render;
+render=function(){
+  renderV3();
+  atualizarSugestoes();
+  mostrarExemplos();
+  mostrarServicosSugeridos();
+  mostrarDetalhesDependencia();
+  $('discriminacao').textContent=totaisPorTipo();
+  const comissao=conta().total*.2;
+  $('comissao').textContent='Comissão dos serviços (20%): '+fmt(comissao)+
+    ' · Na entrada: '+fmt(Math.round(comissao*50)/100)+' · No pagamento final: '+fmt((Math.round(comissao*100)-Math.round(comissao*50))/100);
+  $('operadorTestemunha').disabled=val('consultor')==='Guilherme Henrique';
+};
+$('operadorTestemunha').addEventListener('change',()=>{
+  if($('operadorTestemunha').checked)$('nomeTestemunha').value=val('consultor');
+  salvar();
+});
+const resumoV3=resumo;
+resumo=function(){return resumoV3()+'\n'+totaisPorTipo()+'\nMateriais solicitados: '+materiais()};
+if(!val('dataContrato'))$('dataContrato').value=hojeLocal();
+
+if(selecionados().some(i=>!foraDaProposta().includes(i)) && !itens.some(x=>Number.isInteger(x.conversaId))) preencherConversa(false);
+carregarMinuta();render();
+
+</script><script src="./equipe.js" type="module"></script></html>

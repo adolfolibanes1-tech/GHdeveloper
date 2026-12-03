@@ -3,166 +3,144 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GHdeveloper | Soluções digitais para o seu negócio</title>
-<meta name="description" content="Sites, landing pages, Perfil da Empresa no Google, tráfego pago, automações e atendimento digital. Converse com a GHdeveloper pelo WhatsApp.">
-<meta name="robots" content="index,follow">
+<title>GHdeveloper | Presença digital para pequenos negócios</title>
+<meta name="description" content="Sites, Perfil da Empresa no Google, tráfego pago, automações e atendimento digital para pequenos negócios. Converse com a GHdeveloper.">
+<meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://ghdeveloper.com.br/">
 <meta name="theme-color" content="#14232e">
 <link rel="icon" href="/portfolio/assets/ghdeveloper-mark.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="GHdeveloper | Soluções digitais personalizadas">
-<meta property="og:description" content="Tecnologia e comunicação para apresentar seu negócio, atrair contatos e organizar o atendimento.">
+<meta property="og:title" content="GHdeveloper | Presença digital para pequenos negócios">
+<meta property="og:description" content="Uma presença digital mais clara, do primeiro clique ao contato.">
 <meta property="og:url" content="https://ghdeveloper.com.br/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"GHdeveloper","url":"https://ghdeveloper.com.br/","logo":"https://ghdeveloper.com.br/portfolio/assets/brand/ghdeveloper-logo-primary.svg","telephone":"+5513991696678","contactPoint":{"@type":"ContactPoint","telephone":"+5513991696678","contactType":"customer service","availableLanguage":"Portuguese"}}</script>
-<style>
-:root{--navy:#14232e;--teal:#284653;--copper:#c47745;--copper-light:#e6b18a;--paper:#f7f5f0;--white:#fff;--muted:#66747a;--line:#e1ded7;--max:1160px}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;background:var(--paper);color:var(--navy);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
-a{color:inherit}
-button,a{-webkit-tap-highlight-color:transparent}
-:focus-visible{outline:3px solid var(--copper);outline-offset:4px}
-.wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
-.header{position:sticky;top:0;z-index:10;background:#f7f5f0f2;border-bottom:1px solid #e1ded7}
-.header-inner{min-height:86px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.brand img{display:block;width:min(285px,44vw);height:auto}
-nav{display:flex;align-items:center;gap:27px}
-nav a{text-decoration:none;font-size:14px}
-nav a:hover{text-decoration:underline;text-underline-offset:5px}
-.menu{display:none;background:none;border:1px solid var(--line);border-radius:6px;padding:9px 14px;color:var(--navy);font:inherit}
-.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:13px 21px;border:1px solid var(--copper);border-radius:6px;background:var(--copper);color:#fff;font-weight:700;text-decoration:none;font-size:14px;line-height:1.35}
-.button:hover{background:#a85d30;border-color:#a85d30}
-.button.secondary{background:transparent;color:var(--navy);border-color:#a9afb0}
-.button.secondary:hover{background:#fff}
-.hero{display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:70px;padding-block:88px 76px}
-.eyebrow{margin:0 0 16px;color:var(--copper);font-size:11px;font-weight:800;letter-spacing:.17em;text-transform:uppercase}
-h1,h2,h3,p{margin-top:0}
-h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.035em;line-height:1.08}
-h1{max-width:680px;margin-bottom:20px;font-size:clamp(43px,6vw,72px)}
-h1 em{color:var(--copper);font-weight:400}
-.hero-copy>p:not(.eyebrow){max-width:570px;color:var(--muted);font-size:18px}
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:29px}
-.visual{position:relative;min-height:430px;overflow:hidden;border-radius:180px 180px 12px 12px;background:var(--navy)}
-.visual:before{content:"";position:absolute;width:245px;height:245px;right:42px;top:43px;border-radius:50%;background:var(--copper-light)}
-.visual:after{content:"";position:absolute;width:440px;height:360px;left:-73px;bottom:-175px;border-radius:50% 50% 0 0;background:var(--teal);transform:rotate(-17deg)}
-.visual-mark{position:absolute;inset:auto 28px 30px 28px;z-index:1;padding:24px 27px;border-left:4px solid var(--copper);background:var(--paper)}
-.visual-mark strong{display:block;font:32px/1.12 Georgia,serif;font-weight:400}
-.visual-mark span{display:block;margin-top:10px;color:var(--muted);font-size:12px}
-.visual-tag{position:absolute;z-index:1;top:32px;left:24px;color:var(--navy);font-size:9px;font-weight:800;letter-spacing:.16em}
-.proof{border-block:1px solid var(--line);background:#efede6}
-.proof-inner{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-block:18px;color:var(--teal);font-size:13px;font-weight:650}
-.proof span:before{content:"✦";margin-right:10px;color:var(--copper)}
-.section{padding-block:82px}
-.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:45px;margin-bottom:30px}
-h2{font-size:clamp(34px,4vw,52px);margin-bottom:0}
-.section-head>p{max-width:420px;margin-bottom:3px;color:var(--muted)}
-.services{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.service{min-height:235px;padding:24px;background:var(--white);border:1px solid var(--line);border-radius:9px}
-.service .number{display:block;margin-bottom:24px;color:var(--copper);font-size:12px;font-weight:800;letter-spacing:.1em}
-h3{margin-bottom:9px;font-size:19px;line-height:1.3}
-.service p{margin-bottom:0;color:var(--muted);font-size:14px}
-.service-link{display:inline-flex;margin-top:15px;color:var(--teal);font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.process{background:var(--navy);color:var(--white)}
-.process .eyebrow{color:var(--copper-light)}
-.process h2{max-width:570px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:36px 0 0;padding:0;list-style:none}
-.steps li{border-top:1px solid #ffffff40;padding-top:18px}
-.steps .number{color:var(--copper-light);font-size:12px}
-.steps h3{margin-top:15px}
-.steps p{margin-bottom:0;color:#d0d8dc;font-size:14px}
-.case{display:grid;grid-template-columns:.78fr 1.22fr;gap:50px;align-items:center;padding:28px;border:1px solid var(--line);border-radius:12px;background:#fff}
-.case-badge{display:inline-block;padding:6px 10px;border-radius:3px;background:#f3e6dc;color:#8b4d2a;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-.case h3{margin:17px 0 10px;font:32px/1.12 Georgia,serif;font-weight:400}
-.case p{max-width:580px;color:var(--muted)}
-.case-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
-.contact{padding-block:0 90px}
-.contact-box{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:40px 44px;border-radius:12px;background:#e9e4da}
-.contact-box h2{max-width:570px}
-.contact-box p{margin:12px 0 0;color:var(--muted)}
-.footer{padding:30px 0 34px;border-top:1px solid var(--line);background:#efede6}
-.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:22px}
-.footer img{width:220px;height:auto}
-.footer p{margin:0;color:var(--muted);font-size:12px}
-.float-wa{position:fixed;right:20px;bottom:20px;z-index:9;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:12px 18px;border:2px solid var(--paper);border-radius:40px;background:#21845b;color:#fff;font-size:14px;font-weight:750;text-decoration:none;box-shadow:0 8px 24px #14232e2e}
-.float-wa:hover{background:#176d49}
-.skip{position:absolute;top:-60px;left:12px;z-index:20;padding:12px;background:#fff}
-.skip:focus{top:12px}
-@media(max-width:900px){.hero{gap:34px;padding-block:62px}.visual{min-height:360px}.services{grid-template-columns:repeat(2,1fr)}.case{grid-template-columns:1fr;gap:20px}}
-@media(max-width:700px){.wrap{width:calc(100% - 36px)}.header-inner{min-height:72px;flex-wrap:wrap}.brand img{width:230px}.menu{display:block}nav{display:none;width:100%;padding:4px 0 18px;flex-direction:column;align-items:stretch;gap:3px}nav.open{display:flex}nav a{padding:10px 6px}.hero{grid-template-columns:1fr;gap:28px;padding-block:46px 44px}.hero-copy>p:not(.eyebrow){font-size:16px}.visual{min-height:325px;border-radius:130px 130px 10px 10px}.visual:before{width:185px;height:185px;right:24px;top:32px}.visual-mark{left:18px;right:18px;bottom:19px;padding:19px}.visual-mark strong{font-size:27px}.proof-inner{flex-direction:column;gap:8px;padding-block:16px}.section{padding-block:56px}.section-head{display:block}.section-head>p{margin-top:14px}.services{grid-template-columns:1fr}.service{min-height:0}.service .number{margin-bottom:17px}.steps{grid-template-columns:1fr;gap:20px}.steps li{padding-top:14px}.steps h3{margin-top:8px}.case{padding:22px}.case h3{font-size:28px}.contact{padding-bottom:60px}.contact-box{align-items:flex-start;flex-direction:column;padding:28px 22px}.footer-inner{align-items:flex-start;flex-direction:column}.footer{padding-bottom:92px}.float-wa{right:14px;bottom:14px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"GHdeveloper","url":"https://ghdeveloper.com.br/","logo":"/portfolio/assets/brand/ghdeveloper-logo-primary.svg","telephone":"+5513991696678","email":"contatoghdeveloper@gmail.com","contactPoint":{"@type":"ContactPoint","telephone":"+5513991696678","contactType":"customer service","availableLanguage":"Portuguese"}}</script>
+<link rel="stylesheet" href="/site.css">
 </head>
 <body>
-<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <header class="header">
   <div class="wrap header-inner">
     <a class="brand" href="#inicio" aria-label="GHdeveloper, início"><img src="/portfolio/assets/brand/ghdeveloper-logo-primary.svg" alt="GHdeveloper — Soluções Digitais Personalizadas"></a>
-    <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" aria-label="Navegação principal">
       <a href="#servicos">Serviços</a>
       <a href="#portfolio">Portfólio</a>
-      <a href="/portfolio/">Serviços e valores</a>
-      <a class="button" href="https://wa.me/5513991696678?text=Ol%C3%A1%2C%20conheci%20a%20GHdeveloper%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20uma%20solu%C3%A7%C3%A3o%20digital%20para%20meu%20neg%C3%B3cio." target="_blank" rel="noopener noreferrer">Conversar no WhatsApp ↗</a>
+      <a class="nav-cta" href="https://ghdeveloper.com.br/painel-cliente/">Iniciar atendimento</a>
     </nav>
   </div>
 </header>
 <main id="conteudo">
-  <section id="inicio" class="wrap hero">
+  <section id="inicio" class="wrap hero" aria-labelledby="titulo-principal">
     <div class="hero-copy">
-      <p class="eyebrow">Soluções digitais personalizadas</p>
-      <h1>Seu negócio mais fácil de encontrar, <em>entender e contatar.</em></h1>
-      <p>A GHdeveloper cria experiências digitais para pequenos negócios: da primeira impressão no Google ao contato que chega pelo WhatsApp.</p>
+      <p class="eyebrow">Soluções digitais para pequenos negócios</p>
+      <h1 id="titulo-principal">Sua presença digital mais clara, <em>do primeiro clique ao contato.</em></h1>
+      <p>A GHdeveloper planeja e cria sites, divulga sua empresa e organiza o atendimento digital para que seus clientes entendam seus serviços e saibam como falar com você.</p>
       <div class="actions">
-        <a class="button" href="https://wa.me/5513991696678?text=Ol%C3%A1%2C%20conheci%20a%20GHdeveloper%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20uma%20solu%C3%A7%C3%A3o%20digital%20para%20meu%20neg%C3%B3cio." target="_blank" rel="noopener noreferrer">Falar com a GHdeveloper ↗</a>
-        <a class="button secondary" href="#servicos">Conhecer os serviços</a>
+        <a class="button" href="https://wa.me/5513991696678?text=Ol%C3%A1%2C%20conheci%20a%20GHdeveloper%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20uma%20solu%C3%A7%C3%A3o%20digital%20para%20meu%20neg%C3%B3cio." target="_blank" rel="noopener noreferrer">Conversar sobre meu negócio</a>
+        <a class="button secondary" href="#servicos">Ver soluções</a>
       </div>
     </div>
-    <div class="visual" aria-hidden="true">
-      <span class="visual-tag">ESTRATÉGIA · TECNOLOGIA · ATENDIMENTO</span>
-      <div class="visual-mark"><strong>Uma presença digital<br>que trabalha junto.</strong><span>Do primeiro clique à conversa com a sua equipe.</span></div>
+    <div class="visual">
+      <svg class="device-art" viewBox="0 0 560 380" role="img" aria-label="Computador, smartphone e tablet representam a presença digital em várias telas">
+      <ellipse cx="285" cy="330" rx="215" ry="24" fill="#e6dfd5"/>
+      <rect x="105" y="74" width="328" height="222" rx="12" fill="#14232e"/>
+      <rect x="119" y="88" width="300" height="190" rx="4" fill="#fff"/>
+      <rect x="119" y="88" width="300" height="28" rx="4" fill="#284653"/>
+      <circle cx="136" cy="102" r="3" fill="#e6b18a"/><circle cx="148" cy="102" r="3" fill="#fff" opacity=".7"/>
+      <rect x="145" y="140" width="117" height="12" rx="6" fill="#14232e"/>
+      <rect x="145" y="161" width="154" height="7" rx="3.5" fill="#c8d0d1"/>
+      <rect x="145" y="174" width="129" height="7" rx="3.5" fill="#c8d0d1"/>
+      <rect x="145" y="197" width="78" height="25" rx="4" fill="#c47745"/>
+      <rect x="291" y="132" width="96" height="102" rx="8" fill="#f1eee8"/>
+      <circle cx="339" cy="163" r="22" fill="#e6b18a"/><path d="M313 215c5-23 47-23 52 0" fill="#284653"/>
+      <path d="M170 296h198l17 24H153z" fill="#284653"/><rect x="249" y="298" width="41" height="7" rx="3.5" fill="#14232e"/>
+      <rect x="386" y="126" width="88" height="168" rx="13" fill="#14232e"/>
+      <rect x="393" y="140" width="74" height="138" rx="5" fill="#fff"/>
+      <rect x="403" y="154" width="54" height="8" rx="4" fill="#c47745"/>
+      <rect x="403" y="171" width="48" height="5" rx="2.5" fill="#c8d0d1"/>
+      <rect x="403" y="182" width="48" height="5" rx="2.5" fill="#c8d0d1"/>
+      <rect x="403" y="204" width="54" height="48" rx="5" fill="#e9e3d9"/>
+      <circle cx="430" cy="286" r="3" fill="#e6b18a"/>
+    </svg>
+      <span class="visual-tag">SITES · AUTOMAÇÃO · ATENDIMENTO</span>
     </div>
   </section>
-  <div class="proof"><div class="wrap proof-inner"><span>Projetos pensados para cada negócio</span><span>Atendimento direto e claro</span><span>Etapas acompanhadas de perto</span></div></div>
-  <section id="servicos" class="wrap section">
+  <div class="promise" aria-label="Compromissos da GHdeveloper">
+    <div class="wrap promise-inner"><span>Projetos pensados para cada negócio</span><span>Atendimento direto e claro</span><span>Etapas acompanhadas de perto</span></div>
+  </div>
+  <section id="servicos" class="wrap section" aria-labelledby="servicos-titulo">
     <div class="section-head">
-      <div><p class="eyebrow">O que fazemos</p><h2>Ferramentas certas<br>para cada etapa.</h2></div>
-      <p>Você pode começar por uma necessidade específica e ampliar o projeto conforme sua empresa cresce.</p>
+      <p class="section-label">O que fazemos</p>
+      <h2 id="servicos-titulo">Soluções para cada etapa da sua presença digital.</h2>
+      <p>Comece por uma necessidade específica e amplie o projeto conforme sua empresa cresce.</p>
     </div>
     <div class="services">
-      <article class="service"><span class="number">01 / PRESENÇA DIGITAL</span><h3>Sites e landing pages</h3><p>Páginas responsivas para apresentar sua empresa, explicar seus serviços e facilitar o contato.</p><a class="service-link" href="https://wa.me/5513991696678?text=Ol%C3%A1%2C%20quero%20conversar%20sobre%20um%20site%20ou%20landing%20page." target="_blank" rel="noopener noreferrer">Conversar sobre um site ↗</a></article>
-      <article class="service"><span class="number">02 / GOOGLE</span><h3>Perfil da Empresa no Google</h3><p>Configuração e otimização das informações, serviços, fotos e formas de contato do perfil.</p><a class="service-link" href="https://wa.me/5513991696678?text=Ol%C3%A1%2C%20quero%20melhorar%20meu%20Perfil%20da%20Empresa%20no%20Google." target="_blank" rel="noopener noreferrer">Conversar sobre o Google ↗</a></article>
-      <article class="service"><span class="number">03 / DIVULGAÇÃO</span><h3>Tráfego pago</h3><p>Planejamento e gestão de campanhas no Google Ads e Meta Ads, com acompanhamento e relatórios.</p><a class="service-link" href="https://wa.me/5513991696678?text=Ol%C3%A1%2C%20quero%20conversar%20sobre%20tr%C3%A1fego%20pago." target="_blank" rel="noopener noreferrer">Conversar sobre campanhas ↗</a></article>
-      <article class="service"><span class="number">04 / PROCESSOS</span><h3>Automações</h3><p>Conexões entre formulários, planilhas, CRM e outras ferramentas para reduzir tarefas repetitivas.</p><a class="service-link" href="https://wa.me/5513991696678?text=Ol%C3%A1%2C%20quero%20conversar%20sobre%20automa%C3%A7%C3%B5es%20para%20meu%20neg%C3%B3cio." target="_blank" rel="noopener noreferrer">Conversar sobre automações ↗</a></article>
-      <article class="service"><span class="number">05 / ATENDIMENTO</span><h3>Chatbots e WhatsApp</h3><p>Fluxos de atendimento no site e no WhatsApp para orientar clientes e encaminhar a conversa à equipe.</p><a class="service-link" href="https://wa.me/5513991696678?text=Ol%C3%A1%2C%20quero%20conversar%20sobre%20chatbot%20e%20atendimento%20no%20WhatsApp." target="_blank" rel="noopener noreferrer">Conversar sobre atendimento ↗</a></article>
-      <article class="service"><span class="number">06 / PROJETO SOB MEDIDA</span><h3>Integrações digitais</h3><p>Organização de ferramentas e etapas digitais para conectar divulgação, captação e atendimento.</p><a class="service-link" href="https://wa.me/5513991696678?text=Ol%C3%A1%2C%20quero%20explicar%20um%20projeto%20digital%20para%20a%20GHdeveloper." target="_blank" rel="noopener noreferrer">Contar minha ideia ↗</a></article>
-    </div>
-    <p style="margin:24px 0 0"><a class="service-link" href="/portfolio/">Ver descrição e valores de referência dos serviços ↗</a></p>
-  </section>
-  <section class="process">
-    <div class="wrap section">
-      <p class="eyebrow">Nosso jeito de trabalhar</p>
-      <h2>Do diagnóstico à entrega,<br>combinando cada etapa.</h2>
-      <ol class="steps">
-        <li><span class="number">01 / CONVERSA</span><h3>Entender o objetivo</h3><p>Alinhamos o que sua empresa precisa e quais informações e ferramentas já existem.</p></li>
-        <li><span class="number">02 / PROPOSTA</span><h3>Definir o escopo</h3><p>Organizamos as entregas, os prazos e o investimento antes do início do trabalho.</p></li>
-        <li><span class="number">03 / PROJETO</span><h3>Construir e acompanhar</h3><p>Apresentamos as etapas para sua revisão e seguimos com os ajustes combinados.</p></li>
-      </ol>
+      <article class="service"><span class="number">PRESENÇA DIGITAL</span><h3>Sites e landing pages</h3><p>Apresente sua empresa e conduza o visitante ao contato por uma página responsiva, adaptada ao celular.</p><a class="service-link" href="https://wa.me/5513991696678?text=Ol%C3%A1%2C%20quero%20conversar%20sobre%20um%20site%20ou%20landing%20page." target="_blank" rel="noopener noreferrer">Planejar meu site</a></article>
+      <article class="service"><span class="number">GOOGLE</span><h3>Perfil da Empresa no Google</h3><p>Organize serviços, fotos e contatos do seu perfil para que as pessoas encontrem informações claras e atualizadas no Google.</p><a class="service-link" href="https://wa.me/5513991696678?text=Ol%C3%A1%2C%20quero%20melhorar%20meu%20Perfil%20da%20Empresa%20no%20Google." target="_blank" rel="noopener noreferrer">Melhorar meu perfil no Google</a></article>
+      <article class="service"><span class="number">DIVULGAÇÃO</span><h3>Tráfego pago</h3><p>Planejamento e gestão de campanhas no Google Ads e Meta Ads, com acompanhamento e relatórios. A verba dos anúncios é paga por você diretamente à plataforma.</p><a class="service-link" href="https://wa.me/5513991696678?text=Ol%C3%A1%2C%20quero%20conversar%20sobre%20tr%C3%A1fego%20pago." target="_blank" rel="noopener noreferrer">Planejar uma campanha</a></article>
+      <article class="service"><span class="number">PROCESSOS</span><h3>Automações</h3><p>Conecte formulários, planilhas, CRM e outras ferramentas para reduzir tarefas manuais e manter as informações organizadas.</p><a class="service-link" href="https://wa.me/5513991696678?text=Ol%C3%A1%2C%20quero%20conversar%20sobre%20automa%C3%A7%C3%B5es%20para%20meu%20neg%C3%B3cio." target="_blank" rel="noopener noreferrer">Automatizar uma rotina</a></article>
+      <article class="service"><span class="number">ATENDIMENTO</span><h3>Chatbots e WhatsApp</h3><p>Fluxos que respondem dúvidas comuns, orientam clientes e encaminham a conversa para sua equipe no site ou WhatsApp.</p><a class="service-link" href="https://wa.me/5513991696678?text=Ol%C3%A1%2C%20quero%20conversar%20sobre%20chatbot%20e%20atendimento%20no%20WhatsApp." target="_blank" rel="noopener noreferrer">Organizar o atendimento</a></article>
+      <article class="service"><span class="number">PROJETO SOB MEDIDA</span><h3>Integrações digitais</h3><p>Conectamos divulgação, captação e atendimento com etapas digitais pensadas para a rotina da sua empresa.</p><a class="service-link" href="https://wa.me/5513991696678?text=Ol%C3%A1%2C%20quero%20explicar%20um%20projeto%20digital%20para%20a%20GHdeveloper." target="_blank" rel="noopener noreferrer">Descrever meu projeto</a></article>
     </div>
   </section>
-  <section id="portfolio" class="wrap section">
-    <div class="section-head"><div><p class="eyebrow">Portfólio</p><h2>Experiências digitais em destaque.</h2></div><p>Veja uma demonstração de site e atendimento desenvolvida pela GHdeveloper.</p></div>
-    <article class="case">
-      <div><span class="case-badge">Projeto demonstrativo</span><h3>Clínica Aurora</h3><p>Uma demonstração fictícia de site responsivo e jornada de atendimento. Não representa uma clínica real e não realiza agendamentos.</p></div>
-      <div><p>Explore o projeto e conheça uma experiência digital criada para apresentar serviços e facilitar o contato.</p><div class="case-actions"><a class="button secondary" href="/portfolio/clinica-aurora/">Ver demonstração da Clínica Aurora</a><a class="button secondary" href="/portfolio/">Consultar serviços e valores</a></div></div>
+  <section class="process" aria-labelledby="processo-titulo">
+    <div class="wrap process-inner">
+      <div class="process-visual"><svg class="team-art" viewBox="0 0 520 340" role="img" aria-label="Ilustração de pessoas planejando e acompanhando um projeto digital">
+      <rect x="24" y="24" width="472" height="292" rx="14" fill="#203440"/>
+      <rect x="58" y="54" width="194" height="202" rx="8" fill="#f7f5f0"/>
+      <rect x="77" y="74" width="156" height="12" rx="6" fill="#284653"/>
+      <rect x="77" y="104" width="112" height="7" rx="3.5" fill="#bcc5c5"/>
+      <rect x="77" y="120" width="137" height="7" rx="3.5" fill="#bcc5c5"/>
+      <rect x="77" y="151" width="45" height="74" rx="5" fill="#e6b18a"/>
+      <rect x="133" y="174" width="45" height="51" rx="5" fill="#c47745"/>
+      <rect x="189" y="140" width="25" height="85" rx="5" fill="#284653"/>
+      <path d="M81 276h348" stroke="#e6b18a" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="314" cy="116" r="27" fill="#e6b18a"/><path d="M273 205c4-49 78-49 82 0v58h-82z" fill="#c47745"/>
+      <circle cx="405" cy="129" r="23" fill="#c8d0d1"/><path d="M372 205c4-39 62-39 66 0v50h-66z" fill="#51717a"/>
+      <path d="M316 207l-28 45m28-45 28 45m59-45-20 45m20-45 20 45" stroke="#e6b18a" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="315" cy="296" r="7" fill="#e6b18a"/>
+    </svg></div>
+      <div>
+        <p class="section-label">Nosso jeito de trabalhar</p>
+        <h2 id="processo-titulo">Do diagnóstico à entrega, combinando cada etapa.</h2>
+        <p class="process-intro">Você sabe o que será feito, em que prazo e qual investimento foi combinado antes do início do trabalho.</p>
+        <div class="steps">
+          <article class="step"><span class="step-num">01</span><div><h3>Entender o objetivo</h3><p>Alinhamos o que sua empresa precisa e quais informações e ferramentas já existem.</p></div></article>
+          <article class="step"><span class="step-num">02</span><div><h3>Definir o escopo</h3><p>Organizamos as entregas, os prazos e o investimento antes de começar.</p></div></article>
+          <article class="step"><span class="step-num">03</span><div><h3>Construir e acompanhar</h3><p>Apresentamos as etapas para sua revisão e seguimos com os ajustes combinados.</p></div></article>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="portfolio" class="wrap portfolio" aria-labelledby="portfolio-titulo">
+    <div class="section-head">
+      <p class="section-label">Portfólio</p>
+      <h2 id="portfolio-titulo">Experiências digitais em destaque.</h2>
+      <p>Conheça o projeto demonstrativo da Clínica Aurora e veja como combinamos apresentação, navegação e atendimento digital.</p>
+    </div>
+    <article class="portfolio-card">
+      <div><p class="section-label">Projeto demonstrativo · fictício</p><h3>Clínica Aurora</h3><p>Um projeto conceitual que mostra como um site pode apresentar especialidades e organizar uma jornada de atendimento. Não representa uma clínica real e não realiza agendamentos.</p></div>
+      <a class="button secondary" href="https://ghdeveloper.com.br/portfolio/clinica-aurora/">Explorar demonstração</a>
     </article>
   </section>
-  <section class="wrap contact">
-    <div class="contact-box"><div><p class="eyebrow">Vamos conversar?</p><h2>Conte o que você quer melhorar no seu negócio.</h2><p>O primeiro contato é direto pelo WhatsApp comercial da GHdeveloper.</p></div><a class="button" href="https://wa.me/5513991696678?text=Ol%C3%A1%2C%20conheci%20a%20GHdeveloper%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20uma%20solu%C3%A7%C3%A3o%20digital%20para%20meu%20neg%C3%B3cio." target="_blank" rel="noopener noreferrer">Abrir WhatsApp ↗</a></div>
+  <section class="contact" aria-labelledby="contato-titulo">
+    <div class="wrap contact-inner">
+      <div><p class="section-label">Vamos conversar?</p><h2 id="contato-titulo">Conte o que você quer melhorar no seu negócio.</h2><p class="contact-copy">Escolha o canal que for mais conveniente: WhatsApp, ligação ou e-mail. O atendimento pode ser online ou presencial no local do cliente.</p></div>
+      <div class="contact-actions">
+        <a href="https://wa.me/5513991696678?text=Ol%C3%A1%2C%20conheci%20a%20GHdeveloper%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20uma%20solu%C3%A7%C3%A3o%20digital%20para%20meu%20neg%C3%B3cio." target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="tel:+5513991696678">Ligar</a>
+        <a href="mailto:contatoghdeveloper@gmail.com?subject=Contato%20pelo%20site%20GHdeveloper">Enviar e-mail</a>
+      </div>
+    </div>
   </section>
 </main>
-<footer class="footer"><div class="wrap footer-inner"><img src="/portfolio/assets/brand/ghdeveloper-logo-primary.svg" alt="GHdeveloper — Soluções Digitais Personalizadas"><p>WhatsApp: (13) 99169-6678<br>© GHdeveloper · Soluções digitais personalizadas</p><a href="/portfolio/">Serviços e valores</a></div></footer>
-<a class="float-wa" href="https://wa.me/5513991696678?text=Ol%C3%A1%2C%20conheci%20a%20GHdeveloper%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20uma%20solu%C3%A7%C3%A3o%20digital%20para%20meu%20neg%C3%B3cio." target="_blank" rel="noopener noreferrer" aria-label="Conversar com a GHdeveloper pelo WhatsApp">WhatsApp <span aria-hidden="true">↗</span></a>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <a href="#inicio" aria-label="GHdeveloper, voltar ao início"><img src="/portfolio/assets/brand/ghdeveloper-logo-primary.svg" alt="GHdeveloper — Soluções Digitais Personalizadas"></a>
+    <p>© GHdeveloper · Soluções digitais para pequenos negócios · WhatsApp: (13) 99169-6678</p>
+  </div>
+</footer>
+<a class="whatsapp" href="https://wa.me/5513991696678?text=Ol%C3%A1%2C%20conheci%20a%20GHdeveloper%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20uma%20solu%C3%A7%C3%A3o%20digital%20para%20meu%20neg%C3%B3cio." target="_blank" rel="noopener noreferrer" aria-label="Conversar com a GHdeveloper pelo WhatsApp">WhatsApp</a>
 <script>
 const menu=document.getElementById("menu"),nav=document.getElementById("nav");
 menu.addEventListener("click",()=>{const open=menu.getAttribute("aria-expanded")!=="true";menu.setAttribute("aria-expanded",String(open));nav.classList.toggle("open",open)});

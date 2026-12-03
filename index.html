@@ -1,31 +1,172 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Clínica Aurora — cuidado que cabe na sua rotina | Demonstração</title>
-<meta name="description" content="Conheça a demonstração da Clínica Aurora: especialidades, solicitação de consulta e atendimento virtual simulado. Projeto fictício de portfólio.">
-<meta name="robots" content="noindex,follow">
-<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="Clínica Aurora — cuidado para toda a família"><meta property="og:description" content="Uma experiência de cuidado mais simples. Projeto fictício de portfólio.">
-<meta name="theme-color" content="#125d53">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Clínica Aurora — demonstração","description":"Projeto fictício de portfólio com atendimento simulado. Não representa uma clínica em funcionamento.","inLanguage":"pt-BR"}</script>
-<script src="app.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GHdeveloper | Soluções digitais para o seu negócio</title>
+<meta name="description" content="Sites, landing pages, Perfil da Empresa no Google, tráfego pago, automações e atendimento digital. Converse com a GHdeveloper pelo WhatsApp.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ghdeveloper.com.br/">
+<meta name="theme-color" content="#14232e">
+<link rel="icon" href="/portfolio/assets/ghdeveloper-mark.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="GHdeveloper | Soluções digitais personalizadas">
+<meta property="og:description" content="Tecnologia e comunicação para apresentar seu negócio, atrair contatos e organizar o atendimento.">
+<meta property="og:url" content="https://ghdeveloper.com.br/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"GHdeveloper","url":"https://ghdeveloper.com.br/","logo":"https://ghdeveloper.com.br/portfolio/assets/brand/ghdeveloper-logo-primary.svg","telephone":"+5513991696678","contactPoint":{"@type":"ContactPoint","telephone":"+5513991696678","contactType":"customer service","availableLanguage":"Portuguese"}}</script>
+<style>
+:root{--navy:#14232e;--teal:#284653;--copper:#c47745;--copper-light:#e6b18a;--paper:#f7f5f0;--white:#fff;--muted:#66747a;--line:#e1ded7;--max:1160px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--paper);color:var(--navy);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--copper);outline-offset:4px}
+.wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
+.header{position:sticky;top:0;z-index:10;background:#f7f5f0f2;border-bottom:1px solid #e1ded7}
+.header-inner{min-height:86px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand img{display:block;width:min(285px,44vw);height:auto}
+nav{display:flex;align-items:center;gap:27px}
+nav a{text-decoration:none;font-size:14px}
+nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.menu{display:none;background:none;border:1px solid var(--line);border-radius:6px;padding:9px 14px;color:var(--navy);font:inherit}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:13px 21px;border:1px solid var(--copper);border-radius:6px;background:var(--copper);color:#fff;font-weight:700;text-decoration:none;font-size:14px;line-height:1.35}
+.button:hover{background:#a85d30;border-color:#a85d30}
+.button.secondary{background:transparent;color:var(--navy);border-color:#a9afb0}
+.button.secondary:hover{background:#fff}
+.hero{display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:70px;padding-block:88px 76px}
+.eyebrow{margin:0 0 16px;color:var(--copper);font-size:11px;font-weight:800;letter-spacing:.17em;text-transform:uppercase}
+h1,h2,h3,p{margin-top:0}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.035em;line-height:1.08}
+h1{max-width:680px;margin-bottom:20px;font-size:clamp(43px,6vw,72px)}
+h1 em{color:var(--copper);font-weight:400}
+.hero-copy>p:not(.eyebrow){max-width:570px;color:var(--muted);font-size:18px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:29px}
+.visual{position:relative;min-height:430px;overflow:hidden;border-radius:180px 180px 12px 12px;background:var(--navy)}
+.visual:before{content:"";position:absolute;width:245px;height:245px;right:42px;top:43px;border-radius:50%;background:var(--copper-light)}
+.visual:after{content:"";position:absolute;width:440px;height:360px;left:-73px;bottom:-175px;border-radius:50% 50% 0 0;background:var(--teal);transform:rotate(-17deg)}
+.visual-mark{position:absolute;inset:auto 28px 30px 28px;z-index:1;padding:24px 27px;border-left:4px solid var(--copper);background:var(--paper)}
+.visual-mark strong{display:block;font:32px/1.12 Georgia,serif;font-weight:400}
+.visual-mark span{display:block;margin-top:10px;color:var(--muted);font-size:12px}
+.visual-tag{position:absolute;z-index:1;top:32px;left:24px;color:var(--navy);font-size:9px;font-weight:800;letter-spacing:.16em}
+.proof{border-block:1px solid var(--line);background:#efede6}
+.proof-inner{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-block:18px;color:var(--teal);font-size:13px;font-weight:650}
+.proof span:before{content:"✦";margin-right:10px;color:var(--copper)}
+.section{padding-block:82px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:45px;margin-bottom:30px}
+h2{font-size:clamp(34px,4vw,52px);margin-bottom:0}
+.section-head>p{max-width:420px;margin-bottom:3px;color:var(--muted)}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.service{min-height:235px;padding:24px;background:var(--white);border:1px solid var(--line);border-radius:9px}
+.service .number{display:block;margin-bottom:24px;color:var(--copper);font-size:12px;font-weight:800;letter-spacing:.1em}
+h3{margin-bottom:9px;font-size:19px;line-height:1.3}
+.service p{margin-bottom:0;color:var(--muted);font-size:14px}
+.service-link{display:inline-flex;margin-top:15px;color:var(--teal);font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.process{background:var(--navy);color:var(--white)}
+.process .eyebrow{color:var(--copper-light)}
+.process h2{max-width:570px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:36px 0 0;padding:0;list-style:none}
+.steps li{border-top:1px solid #ffffff40;padding-top:18px}
+.steps .number{color:var(--copper-light);font-size:12px}
+.steps h3{margin-top:15px}
+.steps p{margin-bottom:0;color:#d0d8dc;font-size:14px}
+.case{display:grid;grid-template-columns:.78fr 1.22fr;gap:50px;align-items:center;padding:28px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.case-badge{display:inline-block;padding:6px 10px;border-radius:3px;background:#f3e6dc;color:#8b4d2a;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.case h3{margin:17px 0 10px;font:32px/1.12 Georgia,serif;font-weight:400}
+.case p{max-width:580px;color:var(--muted)}
+.case-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.contact{padding-block:0 90px}
+.contact-box{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:40px 44px;border-radius:12px;background:#e9e4da}
+.contact-box h2{max-width:570px}
+.contact-box p{margin:12px 0 0;color:var(--muted)}
+.footer{padding:30px 0 34px;border-top:1px solid var(--line);background:#efede6}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:22px}
+.footer img{width:220px;height:auto}
+.footer p{margin:0;color:var(--muted);font-size:12px}
+.float-wa{position:fixed;right:20px;bottom:20px;z-index:9;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:12px 18px;border:2px solid var(--paper);border-radius:40px;background:#21845b;color:#fff;font-size:14px;font-weight:750;text-decoration:none;box-shadow:0 8px 24px #14232e2e}
+.float-wa:hover{background:#176d49}
+.skip{position:absolute;top:-60px;left:12px;z-index:20;padding:12px;background:#fff}
+.skip:focus{top:12px}
+@media(max-width:900px){.hero{gap:34px;padding-block:62px}.visual{min-height:360px}.services{grid-template-columns:repeat(2,1fr)}.case{grid-template-columns:1fr;gap:20px}}
+@media(max-width:700px){.wrap{width:calc(100% - 36px)}.header-inner{min-height:72px;flex-wrap:wrap}.brand img{width:230px}.menu{display:block}nav{display:none;width:100%;padding:4px 0 18px;flex-direction:column;align-items:stretch;gap:3px}nav.open{display:flex}nav a{padding:10px 6px}.hero{grid-template-columns:1fr;gap:28px;padding-block:46px 44px}.hero-copy>p:not(.eyebrow){font-size:16px}.visual{min-height:325px;border-radius:130px 130px 10px 10px}.visual:before{width:185px;height:185px;right:24px;top:32px}.visual-mark{left:18px;right:18px;bottom:19px;padding:19px}.visual-mark strong{font-size:27px}.proof-inner{flex-direction:column;gap:8px;padding-block:16px}.section{padding-block:56px}.section-head{display:block}.section-head>p{margin-top:14px}.services{grid-template-columns:1fr}.service{min-height:0}.service .number{margin-bottom:17px}.steps{grid-template-columns:1fr;gap:20px}.steps li{padding-top:14px}.steps h3{margin-top:8px}.case{padding:22px}.case h3{font-size:28px}.contact{padding-bottom:60px}.contact-box{align-items:flex-start;flex-direction:column;padding:28px 22px}.footer-inner{align-items:flex-start;flex-direction:column}.footer{padding-bottom:92px}.float-wa{right:14px;bottom:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<div class="demo">PROJETO DE PORTFÓLIO <span>Clínica fictícia · nenhum agendamento real é realizado</span></div>
-<header class="header wrap"><a class="logo" href="#inicio" aria-label="Clínica Aurora, início"><span class="symbol" aria-hidden="true">✳</span><span>aurora<small>CLÍNICA INTEGRADA</small></span></a><button id="menu" class="menu" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Navegação principal"><a href="#especialidades">Especialidades</a><a href="#jornada">Como funciona</a><a href="#duvidas">Dúvidas</a><a class="button small" href="#consulta">Solicitar consulta ↗</a></nav></header>
+<header class="header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#inicio" aria-label="GHdeveloper, início"><img src="/portfolio/assets/brand/ghdeveloper-logo-primary.svg" alt="GHdeveloper — Soluções Digitais Personalizadas"></a>
+    <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Navegação principal">
+      <a href="#servicos">Serviços</a>
+      <a href="#portfolio">Portfólio</a>
+      <a href="/portfolio/">Serviços e valores</a>
+      <a class="button" href="https://wa.me/5513991696678?text=Ol%C3%A1%2C%20conheci%20a%20GHdeveloper%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20uma%20solu%C3%A7%C3%A3o%20digital%20para%20meu%20neg%C3%B3cio." target="_blank" rel="noopener noreferrer">Conversar no WhatsApp ↗</a>
+    </nav>
+  </div>
+</header>
 <main id="conteudo">
-<section id="inicio" class="hero wrap"><div class="hero-copy"><p class="eyebrow">TEMPO PARA O QUE IMPORTA</p><h1>Seu cuidado.<br>Sua família.<br><em>Um novo começo.</em></h1><p class="lead">Clínica geral, pediatria, nutrição e dermatologia. Uma experiência pensada para tornar o cuidado com a saúde parte da sua rotina.</p><div class="actions"><a class="button" href="#consulta">Encontrar uma especialidade ↗</a><button class="text-button" data-chat>Abrir atendimento virtual <span aria-hidden="true">→</span></button></div><p class="fine">Explore o site e experimente nosso atendimento simulado.</p></div><div class="hero-art" role="img" aria-label="Ilustração abstrata de um sol nascendo entre formas orgânicas verdes"><div class="orb"></div><div class="arch arch-one"></div><div class="arch arch-two"></div><div class="art-note"><span class="symbol" aria-hidden="true">✳</span><strong>Mais presença.<br>Mais cuidado.</strong><span>Uma nova forma de acolher.</span></div><div class="art-tag">BEM-ESTAR EM TODAS AS FASES</div></div></section>
-<div class="strip"><div class="wrap strip-inner"><span>Quatro especialidades</span><span>Solicitação simplificada</span><span>Atendimento com hora marcada</span></div></div>
-<section id="especialidades" class="section wrap"><div class="section-heading"><div><p class="eyebrow">CUIDADO QUE ACOMPANHA VOCÊ</p><h2>Em cada fase,<br>um olhar atento.</h2></div><p>Conheça as áreas apresentadas neste projeto e escolha a especialidade para simular uma solicitação.</p></div><div class="cards"><article class="card"><span class="card-number">01 /</span><h3>Clínica geral</h3><p>Consultas de rotina e acompanhamento da saúde do adulto.</p><button class="text-button" data-specialty="Clínica geral">Selecionar especialidade ↗</button></article><article class="card"><span class="card-number">02 /</span><h3>Pediatria</h3><p>Acompanhamento do crescimento e desenvolvimento na infância.</p><button class="text-button" data-specialty="Pediatria">Selecionar especialidade ↗</button></article><article class="card"><span class="card-number">03 /</span><h3>Nutrição</h3><p>Cuidado com a alimentação nas diferentes fases da vida.</p><button class="text-button" data-specialty="Nutrição">Selecionar especialidade ↗</button></article><article class="card"><span class="card-number">04 /</span><h3>Dermatologia</h3><p>Atenção à saúde da pele, dos cabelos e das unhas.</p><button class="text-button" data-specialty="Dermatologia">Selecionar especialidade ↗</button></article></div></section>
-<section id="jornada" class="journey"><div class="wrap section"><p class="eyebrow">MENOS ETAPAS. MAIS CLAREZA.</p><h2>O primeiro passo<br>pode ser simples.</h2><ol class="steps"><li><span>01</span><h3>Escolha a área</h3><p>Selecione a especialidade que deseja conhecer.</p></li><li><span>02</span><h3>Indique sua preferência</h3><p>Monte uma solicitação com o período de sua preferência.</p></li><li><span>03</span><h3>Confira o próximo passo</h3><p>Na demonstração, você recebe um resumo. Em uma clínica real, a equipe confirmaria a disponibilidade.</p></li></ol></div></section>
-<section id="consulta" class="section wrap booking"><div><p class="eyebrow">VAMOS COMEÇAR?</p><h2>Um pouco de atenção<br>para você.</h2><p class="lead">Experimente a jornada de solicitação. Use um nome fictício e evite inserir informações de saúde.</p><aside class="notice"><strong>Como esta demonstração funciona</strong><p>Os dados ficam apenas nesta página enquanto ela estiver aberta. Não são enviados a uma clínica nem gravados em um banco de dados.</p></aside><div class="availability"><strong>Horários ilustrativos</strong><p>Segunda a sexta · 8h às 18h<br>Sábado · 8h às 12h</p></div></div><form id="booking"><h3>Simular uma solicitação</h3><p class="fine">Nenhuma consulta será reservada.</p><label for="name">Como podemos chamar você?</label><input id="name" name="name" required maxlength="60" autocomplete="off" aria-describedby="name-help"><small id="name-help">Use apenas um primeiro nome fictício.</small><label for="specialty">Especialidade</label><select id="specialty" name="specialty" required><option value="">Selecione uma área</option><option>Clínica geral</option><option>Pediatria</option><option>Nutrição</option><option>Dermatologia</option></select><label for="period">Período de preferência</label><select id="period" name="period" required><option value="">Selecione um período</option><option>Manhã</option><option>Tarde</option><option>Sem preferência</option></select><label class="check"><input id="consent" type="checkbox" required>Entendi que esta é uma simulação, sem reserva de horário.</label><button class="button" type="submit">Ver resumo da solicitação ↗</button><div id="result" class="result" role="status" aria-live="polite" hidden></div></form></section>
-<section id="duvidas" class="section wrap faq"><div><p class="eyebrow">ANTES DE CONTINUAR</p><h2>Podemos esclarecer?</h2></div><div><details><summary>Esta clínica existe?</summary><p>Não. A Clínica Aurora é um projeto fictício para demonstrar desenvolvimento de sites e fluxos de atendimento.</p></details><details><summary>O atendimento virtual usa inteligência artificial?</summary><p>Nesta versão, o atendimento segue opções predefinidas no próprio site. Não há IA, WhatsApp ou atendente humano conectado.</p></details><details><summary>A solicitação confirma uma consulta?</summary><p>Não. O formulário gera apenas um resumo demonstrativo. Não há agenda ou horários disponíveis conectados.</p></details><details><summary>Os dados são armazenados?</summary><p>Esta versão não usa banco de dados, cookies de rastreamento ou serviços de análise. O conteúdo do formulário e da conversa é descartado ao recarregar ou fechar a página.</p></details></div></section>
+  <section id="inicio" class="wrap hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Soluções digitais personalizadas</p>
+      <h1>Seu negócio mais fácil de encontrar, <em>entender e contatar.</em></h1>
+      <p>A GHdeveloper cria experiências digitais para pequenos negócios: da primeira impressão no Google ao contato que chega pelo WhatsApp.</p>
+      <div class="actions">
+        <a class="button" href="https://wa.me/5513991696678?text=Ol%C3%A1%2C%20conheci%20a%20GHdeveloper%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20uma%20solu%C3%A7%C3%A3o%20digital%20para%20meu%20neg%C3%B3cio." target="_blank" rel="noopener noreferrer">Falar com a GHdeveloper ↗</a>
+        <a class="button secondary" href="#servicos">Conhecer os serviços</a>
+      </div>
+    </div>
+    <div class="visual" aria-hidden="true">
+      <span class="visual-tag">ESTRATÉGIA · TECNOLOGIA · ATENDIMENTO</span>
+      <div class="visual-mark"><strong>Uma presença digital<br>que trabalha junto.</strong><span>Do primeiro clique à conversa com a sua equipe.</span></div>
+    </div>
+  </section>
+  <div class="proof"><div class="wrap proof-inner"><span>Projetos pensados para cada negócio</span><span>Atendimento direto e claro</span><span>Etapas acompanhadas de perto</span></div></div>
+  <section id="servicos" class="wrap section">
+    <div class="section-head">
+      <div><p class="eyebrow">O que fazemos</p><h2>Ferramentas certas<br>para cada etapa.</h2></div>
+      <p>Você pode começar por uma necessidade específica e ampliar o projeto conforme sua empresa cresce.</p>
+    </div>
+    <div class="services">
+      <article class="service"><span class="number">01 / PRESENÇA DIGITAL</span><h3>Sites e landing pages</h3><p>Páginas responsivas para apresentar sua empresa, explicar seus serviços e facilitar o contato.</p><a class="service-link" href="https://wa.me/5513991696678?text=Ol%C3%A1%2C%20quero%20conversar%20sobre%20um%20site%20ou%20landing%20page." target="_blank" rel="noopener noreferrer">Conversar sobre um site ↗</a></article>
+      <article class="service"><span class="number">02 / GOOGLE</span><h3>Perfil da Empresa no Google</h3><p>Configuração e otimização das informações, serviços, fotos e formas de contato do perfil.</p><a class="service-link" href="https://wa.me/5513991696678?text=Ol%C3%A1%2C%20quero%20melhorar%20meu%20Perfil%20da%20Empresa%20no%20Google." target="_blank" rel="noopener noreferrer">Conversar sobre o Google ↗</a></article>
+      <article class="service"><span class="number">03 / DIVULGAÇÃO</span><h3>Tráfego pago</h3><p>Planejamento e gestão de campanhas no Google Ads e Meta Ads, com acompanhamento e relatórios.</p><a class="service-link" href="https://wa.me/5513991696678?text=Ol%C3%A1%2C%20quero%20conversar%20sobre%20tr%C3%A1fego%20pago." target="_blank" rel="noopener noreferrer">Conversar sobre campanhas ↗</a></article>
+      <article class="service"><span class="number">04 / PROCESSOS</span><h3>Automações</h3><p>Conexões entre formulários, planilhas, CRM e outras ferramentas para reduzir tarefas repetitivas.</p><a class="service-link" href="https://wa.me/5513991696678?text=Ol%C3%A1%2C%20quero%20conversar%20sobre%20automa%C3%A7%C3%B5es%20para%20meu%20neg%C3%B3cio." target="_blank" rel="noopener noreferrer">Conversar sobre automações ↗</a></article>
+      <article class="service"><span class="number">05 / ATENDIMENTO</span><h3>Chatbots e WhatsApp</h3><p>Fluxos de atendimento no site e no WhatsApp para orientar clientes e encaminhar a conversa à equipe.</p><a class="service-link" href="https://wa.me/5513991696678?text=Ol%C3%A1%2C%20quero%20conversar%20sobre%20chatbot%20e%20atendimento%20no%20WhatsApp." target="_blank" rel="noopener noreferrer">Conversar sobre atendimento ↗</a></article>
+      <article class="service"><span class="number">06 / PROJETO SOB MEDIDA</span><h3>Integrações digitais</h3><p>Organização de ferramentas e etapas digitais para conectar divulgação, captação e atendimento.</p><a class="service-link" href="https://wa.me/5513991696678?text=Ol%C3%A1%2C%20quero%20explicar%20um%20projeto%20digital%20para%20a%20GHdeveloper." target="_blank" rel="noopener noreferrer">Contar minha ideia ↗</a></article>
+    </div>
+    <p style="margin:24px 0 0"><a class="service-link" href="/portfolio/">Ver descrição e valores de referência dos serviços ↗</a></p>
+  </section>
+  <section class="process">
+    <div class="wrap section">
+      <p class="eyebrow">Nosso jeito de trabalhar</p>
+      <h2>Do diagnóstico à entrega,<br>combinando cada etapa.</h2>
+      <ol class="steps">
+        <li><span class="number">01 / CONVERSA</span><h3>Entender o objetivo</h3><p>Alinhamos o que sua empresa precisa e quais informações e ferramentas já existem.</p></li>
+        <li><span class="number">02 / PROPOSTA</span><h3>Definir o escopo</h3><p>Organizamos as entregas, os prazos e o investimento antes do início do trabalho.</p></li>
+        <li><span class="number">03 / PROJETO</span><h3>Construir e acompanhar</h3><p>Apresentamos as etapas para sua revisão e seguimos com os ajustes combinados.</p></li>
+      </ol>
+    </div>
+  </section>
+  <section id="portfolio" class="wrap section">
+    <div class="section-head"><div><p class="eyebrow">Portfólio</p><h2>Experiências digitais em destaque.</h2></div><p>Veja uma demonstração de site e atendimento desenvolvida pela GHdeveloper.</p></div>
+    <article class="case">
+      <div><span class="case-badge">Projeto demonstrativo</span><h3>Clínica Aurora</h3><p>Uma demonstração fictícia de site responsivo e jornada de atendimento. Não representa uma clínica real e não realiza agendamentos.</p></div>
+      <div><p>Explore o projeto e conheça uma experiência digital criada para apresentar serviços e facilitar o contato.</p><div class="case-actions"><a class="button secondary" href="/portfolio/clinica-aurora/">Ver demonstração da Clínica Aurora</a><a class="button secondary" href="/portfolio/">Consultar serviços e valores</a></div></div>
+    </article>
+  </section>
+  <section class="wrap contact">
+    <div class="contact-box"><div><p class="eyebrow">Vamos conversar?</p><h2>Conte o que você quer melhorar no seu negócio.</h2><p>O primeiro contato é direto pelo WhatsApp comercial da GHdeveloper.</p></div><a class="button" href="https://wa.me/5513991696678?text=Ol%C3%A1%2C%20conheci%20a%20GHdeveloper%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20uma%20solu%C3%A7%C3%A3o%20digital%20para%20meu%20neg%C3%B3cio." target="_blank" rel="noopener noreferrer">Abrir WhatsApp ↗</a></div>
+  </section>
 </main>
-<footer class="footer"><div class="wrap"><div class="footer-top"><a class="logo" href="#inicio"><span class="symbol" aria-hidden="true">✳</span><span>aurora<small>CLÍNICA INTEGRADA</small></span></a><p>Cuidado começa com uma boa conversa.</p><a href="/painel/" style="color:inherit;text-decoration:underline">Acesso da equipe GHdeveloper</a><button id="privacy-open" class="text-button">Privacidade</button></div><p class="fine">Clínica Aurora · Projeto fictício de portfólio · Versão 3.0<br>Não oferece atendimento médico, diagnóstico ou agendamento real.</p></div></footer>
-<button id="chat-launch" class="chat-launch" aria-haspopup="dialog" aria-controls="chat">Conversar <span aria-hidden="true">✳</span></button>
-<dialog id="chat" aria-labelledby="chat-title"><div class="chat-header"><div><strong id="chat-title">Atendimento Aurora</strong><small>Simulação · respostas predefinidas</small></div><button id="chat-close" aria-label="Fechar atendimento">×</button></div><div id="messages" class="messages" role="log" aria-live="polite" aria-label="Histórico do atendimento"></div><div id="chat-options" class="chat-options"></div><button id="chat-reset" class="text-button">Recomeçar conversa</button></dialog>
-<dialog id="privacy" aria-labelledby="privacy-title"><h2 id="privacy-title">Sua privacidade</h2><p>Esta demonstração não transmite nem armazena o conteúdo do formulário ou da conversa. Não usa cookies, ferramentas de análise, fontes externas ou APIs.</p><p>O provedor de hospedagem poderá processar registros técnicos de acesso conforme suas próprias configurações e políticas. Uma implantação comercial exigirá informações reais do responsável e revisão dos fluxos de dados.</p><button id="privacy-close" class="button">Entendi</button></dialog>
-</body></html>
+<footer class="footer"><div class="wrap footer-inner"><img src="/portfolio/assets/brand/ghdeveloper-logo-primary.svg" alt="GHdeveloper — Soluções Digitais Personalizadas"><p>WhatsApp: (13) 99169-6678<br>© GHdeveloper · Soluções digitais personalizadas</p><a href="/portfolio/">Serviços e valores</a></div></footer>
+<a class="float-wa" href="https://wa.me/5513991696678?text=Ol%C3%A1%2C%20conheci%20a%20GHdeveloper%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20uma%20solu%C3%A7%C3%A3o%20digital%20para%20meu%20neg%C3%B3cio." target="_blank" rel="noopener noreferrer" aria-label="Conversar com a GHdeveloper pelo WhatsApp">WhatsApp <span aria-hidden="true">↗</span></a>
+<script>
+const menu=document.getElementById("menu"),nav=document.getElementById("nav");
+menu.addEventListener("click",()=>{const open=menu.getAttribute("aria-expanded")!=="true";menu.setAttribute("aria-expanded",String(open));nav.classList.toggle("open",open)});
+nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{menu.setAttribute("aria-expanded","false");nav.classList.remove("open")}));
+</script>
+</body>
+</html>

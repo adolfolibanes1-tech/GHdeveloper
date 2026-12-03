@@ -28,7 +28,7 @@ h1 em{color:var(--copper);font-style:normal}
 .button.secondary:hover{background:var(--white)}
 .visual{position:relative;min-height:360px;display:grid;place-items:center}
 .visual:before{content:"";position:absolute;width:min(390px,85%);aspect-ratio:1;border-radius:50%;background:#e9e3d9}
-.visual img{position:relative;display:block;width:100%;max-width:510px;height:auto;object-fit:contain}
+.visual img,.visual svg{position:relative;display:block;width:100%;max-width:510px;height:auto;object-fit:contain}
 .visual-tag{position:absolute;right:2%;bottom:8%;padding:11px 16px;border:1px solid #e1ded7;border-radius:4px;background:#fff;color:var(--teal);font-size:.75rem;letter-spacing:.1em;font-weight:800}
 .promise{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#efede7}
 .promise-inner{min-height:62px;display:flex;align-items:center;justify-content:center;gap:32px;text-align:center}
@@ -46,7 +46,7 @@ h2{margin-bottom:14px;font-size:clamp(2.2rem,4.2vw,3.45rem)}
 .service-link{margin-top:auto;align-self:flex-start;color:var(--teal);font-size:.89rem;font-weight:750;text-decoration:underline;text-decoration-color:#c4774580;text-underline-offset:4px}
 .process{padding:76px 0;background:var(--navy);color:var(--white)}
 .process-inner{display:grid;grid-template-columns:.8fr 1.2fr;align-items:center;gap:54px}
-.process-visual img{display:block;width:100%;max-width:440px;margin:auto;border-radius:5px}
+.process-visual img,.process-visual svg{display:block;width:100%;max-width:440px;margin:auto;border-radius:5px}
 .process .section-label{color:var(--copper-light)}
 .process h2{max-width:540px}
 .process-intro{color:#d5d9da}
@@ -84,11 +84,11 @@ h2{margin-bottom:14px;font-size:clamp(2.2rem,4.2vw,3.45rem)}
  .hero{grid-template-columns:1fr;gap:22px;padding-top:55px;padding-bottom:50px}
  .hero-copy{max-width:720px}
  .visual{min-height:280px}
- .visual img{max-width:450px}
+ .visual img,.visual svg{max-width:450px}
  .promise-inner{padding:14px 0;gap:12px;flex-wrap:wrap}
  .promise span+span:before{margin-right:12px}
  .process-inner{grid-template-columns:1fr;gap:30px}
- .process-visual img{max-width:380px}
+ .process-visual img,.process-visual svg{max-width:380px}
  .portfolio-card{grid-template-columns:1fr}
  .portfolio-card .button{justify-self:start}
  .contact-inner{grid-template-columns:1fr}

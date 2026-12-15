@@ -1,0 +1,24 @@
+name: Diagnóstico público do catálogo
+on:
+  push:
+    paths:
+      - '.github/workflows/catalogo-diagnostico.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Conferir DNS e respostas HTTP
+        shell: bash
+        run: |
+          for host in ghdeveloper.com.br www.ghdeveloper.com.br adolfolibanes1-tech.github.io; do
+            echo "DNS $host"
+            getent ahostsv4 "$host" | head -n 2 || true
+          done
+          for url in 'https://ghdeveloper.com.br/' 'https://ghdeveloper.com.br/catalogo/' 'https://www.ghdeveloper.com.br/catalogo/' 'https://adolfolibanes1-tech.github.io/GHdeveloper/catalogo/' 'https://adolfolibanes1-tech.github.io/GHdeveloper/catalogo/app-3.js'; do
+            echo "URL $url"
+            curl -sS -L --max-redirs 6 --max-time 25 -o /tmp/catalog-response -w 'HTTP=%{http_code} FINAL=%{url_effective} TYPE=%{content_type} BYTES=%{size_download}\n' "$url" || true
+            grep -Eio '<title>[^<]{0,120}|Prévia ao vivo|Catálogo de sites' /tmp/catalog-response | head -n 4 || true
+          done

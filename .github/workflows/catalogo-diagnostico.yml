@@ -24,3 +24,12 @@ jobs:
             curl -sS -L --max-redirs 6 --max-time 25 -o /tmp/catalog-response -w 'HTTP=%{http_code} FINAL=%{url_effective} TYPE=%{content_type} BYTES=%{size_download}\n' "$url" || true
             grep -Eio '<title>[^<]{0,120}|Prévia ao vivo|Catálogo de sites' /tmp/catalog-response | head -n 4 || true
           done
+
+      - name: Validar catálogo no navegador móvel
+        shell: bash
+        run: |
+          timeout 60s google-chrome --headless --disable-gpu --disable-dev-shm-usage --window-size=390,844 --virtual-time-budget=5000 --dump-dom 'https://adolfolibanes1-tech.github.io/GHdeveloper/catalogo/' > /tmp/catalogo-dom.html 2> /tmp/catalogo-browser.log
+          grep -q 'id="dockstatus"' /tmp/catalogo-dom.html
+          grep -q 'data-theme="0"' /tmp/catalogo-dom.html
+          grep -q 'data-arch="0"' /tmp/catalogo-dom.html
+          echo "Prévia e controles renderizados no navegador móvel."
